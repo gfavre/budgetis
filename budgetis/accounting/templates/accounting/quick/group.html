@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% load i18n money %}
+
+{% block title %}
+  {{ group.code }} {{ group.label }} | Budgetis
+{% endblock title %}
+{% block content %}
+  <div class="quick">
+    <a class="quick-back"
+       href="{% url 'accounting:quick-lookup' %}?year={{ year }}">
+      <i class="bi bi-chevron-left" aria-hidden="true"></i>
+      {% translate "Search" %}
+    </a>
+    <header class="quick-header">
+      <span class="quick-code">{{ group.code }}</span>
+      <h1>{{ group.label }}</h1>
+      {% if responsible %}
+        <p class="quick-meta">
+          <i class="bi bi-person" aria-hidden="true"></i>
+          {{ responsible }}
+        </p>
+      {% endif %}
+    </header>
+    {% if current %}
+      <section class="quick-figures">
+        <div class="quick-figure is-main">
+          <span class="quick-figure-label">{% blocktranslate %}Charges - budget {{ year }}{% endblocktranslate %}</span>
+          <span class="quick-figure-value">{{ current.budget_charges|format_money }}</span>
+        </div>
+        {% if current.budget_revenues %}
+          <div class="quick-figure">
+            <span class="quick-figure-label">{% blocktranslate %}Revenues - budget {{ year }}{% endblocktranslate %}</span>
+            <span class="quick-figure-value">{{ current.budget_revenues|format_money }}</span>
+          </div>
+        {% endif %}
+      </section>
+    {% endif %}
+    {% if lines %}
+      <h2 class="quick-section-title">{% translate "Accounts" %}</h2>
+      <ul class="quick-list">
+        {% for line in lines %}
+          <li>
+            <a class="quick-item"
+               href="{% url 'accounting:quick-account' line.account.pk %}?year={{ year }}">
+              <span class="quick-code">{{ line.account.full_code }}</span>
+              <span class="quick-label">
+                {{ line.account.label }}
+                <small>
+                  {% blocktranslate %}Budget {{ previous_year }}{% endblocktranslate %}
+                  {{ line.previous_budget|format_money|default:"–" }}
+                  {% if actual_year %}
+                    · {% blocktranslate %}Actuals {{ actual_year }}{% endblocktranslate %}
+                    {{ line.actual|format_money|default:"–" }}
+                  {% endif %}
+                </small>
+              </span>
+              <span class="quick-amount{% if not line.budget %} is-zero{% endif %}">{{ line.budget|format_money }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if empty_lines %}
+      <details class="quick-details">
+        <summary>
+          {% blocktranslate count counter=empty_lines|length %}{{ counter }} account without any amount{% plural %}{{ counter }} accounts without any amount{% endblocktranslate %}
+        </summary>
+        <ul class="quick-list">
+          {% for line in empty_lines %}
+            <li>
+              <a class="quick-item"
+                 href="{% url 'accounting:quick-account' line.account.pk %}?year={{ year }}">
+                <span class="quick-code">{{ line.account.full_code }}</span>
+                <span class="quick-label">{{ line.account.label }}</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
+    {% if totals %}
+      <h2 class="quick-section-title">{% translate "Charges over the years" %}</h2>
+      <table class="quick-table">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Year" %}</th>
+            <th scope="col">{% translate "Budget" %}</th>
+            <th scope="col">{% translate "Actuals" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in totals %}
+            <tr>
+              <th scope="row">{{ row.year }}</th>
+              <td>{{ row.budget_charges|format_money|default:"–" }}</td>
+              <td>{{ row.actual_charges|format_money|default:"–" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+{% endblock content %}

@@ -7,13 +7,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-13 17:00+0200\n"
+"POT-Creation-Date: 2026-12-08 08:58+0100\n"
 "Language: en-US\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 #: budgetis/accounting/admin.py:56
+#: budgetis/accounting/templates/accounting/settings/function_splits.html:24
 msgid "Code"
 msgstr ""
 
@@ -36,6 +37,7 @@ msgid "Updated %(count)d group(s)."
 msgstr ""
 
 #: budgetis/accounting/admin.py:205 budgetis/accounting/admin.py:251
+#: budgetis/accounting/templates/accounting/settings/function_splits.html:17
 msgid "Code or label"
 msgstr ""
 
@@ -48,11 +50,15 @@ msgid "- Select year -"
 msgstr ""
 
 #: budgetis/accounting/forms.py:50 budgetis/accounting/forms.py:78
-#: budgetis/accounting/forms.py:149 budgetis/accounting/models.py:220
+#: budgetis/accounting/forms.py:149 budgetis/accounting/models.py:289
+#: budgetis/accounting/settings_forms.py:34
+#: budgetis/accounting/templates/accounting/quick/group.html:86
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:26
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:43
 #: budgetis/bdi_import/forms.py:16 budgetis/bdi_import/models.py:26
 #: budgetis/bdi_import/templates/bdi_import/account_mapping.html:156
 #: budgetis/finance/models.py:13
-#: budgetis/finance/templates/finance/sankey.html:13
+#: budgetis/finance/templates/finance/sankey.html:14
 msgid "Year"
 msgstr ""
 
@@ -68,14 +74,17 @@ msgstr ""
 msgid "Show sub-accounts (detail down to 3-digit nature codes)"
 msgstr ""
 
-#: budgetis/accounting/forms.py:114 budgetis/accounting/models.py:148
+#: budgetis/accounting/forms.py:114 budgetis/accounting/models.py:202
+#: budgetis/accounting/settings_forms.py:36
 #: budgetis/accounting/templates/accounting/partials/account_group_block.html:12
-#: budgetis/accounting/templates/accounting/partials/budget_group_block.html:12
+#: budgetis/accounting/templates/accounting/partials/budget_group_block.html:14
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:47
 #: budgetis/bdi_import/views.py:139
 msgid "Responsible"
 msgstr ""
 
 #: budgetis/accounting/forms.py:136
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:46
 msgid "Scope"
 msgstr ""
 
@@ -103,207 +112,259 @@ msgstr ""
 msgid "Last import:"
 msgstr ""
 
-#: budgetis/accounting/models.py:61
+#: budgetis/accounting/models.py:62
 msgid "Account Group"
 msgstr ""
 
-#: budgetis/accounting/models.py:62
+#: budgetis/accounting/models.py:63
 msgid "Account Groups"
 msgstr ""
 
-#: budgetis/accounting/models.py:109
-msgid "Nature Group"
+#: budgetis/accounting/models.py:76
+#: budgetis/accounting/templates/accounting/settings/function_splits.html:37
+msgid "Split by function"
 msgstr ""
 
-#: budgetis/accounting/models.py:110
-msgid "Nature Groups"
+#: budgetis/accounting/models.py:80
+msgid "Function split"
 msgstr ""
 
-#: budgetis/accounting/models.py:136 budgetis/accounting/models.py:221
+#: budgetis/accounting/models.py:81
+msgid "Function splits"
+msgstr ""
+
+#: budgetis/accounting/models.py:93
+msgid "Only level 4 MCH2 groups can be split by function."
+msgstr ""
+
+#: budgetis/accounting/models.py:101 budgetis/accounting/models.py:190
+#: budgetis/accounting/models.py:290
+#: budgetis/accounting/templates/accounting/settings/function_split_form.html:26
 #: budgetis/bdi_import/models.py:79 budgetis/finance/models.py:96
-#: budgetis/finance/templates/finance/sankey_rules.html:66
+#: budgetis/finance/templates/finance/sankey_rules.html:101
 msgid "Function"
 msgstr ""
 
-#: budgetis/accounting/models.py:149
+#: budgetis/accounting/models.py:102 budgetis/accounting/models.py:294
+#: budgetis/accounting/templates/accounting/settings/function_split_form.html:27
+#: budgetis/accounting/templates/accounting/settings/function_splits.html:25
+#: budgetis/finance/templates/finance/sankey_rules.html:149
+msgid "Label"
+msgstr ""
+
+#: budgetis/accounting/models.py:106
+msgid "Function category"
+msgstr ""
+
+#: budgetis/accounting/models.py:107
+msgid "Function categories"
+msgstr ""
+
+#: budgetis/accounting/models.py:121 budgetis/accounting/settings_forms.py:130
+msgid "Function must be a five-digit code belonging to the split group."
+msgstr ""
+
+#: budgetis/accounting/models.py:163
+msgid "Nature Group"
+msgstr ""
+
+#: budgetis/accounting/models.py:164
+msgid "Nature Groups"
+msgstr ""
+
+#: budgetis/accounting/models.py:203
 msgid "Responsibles"
 msgstr ""
 
-#: budgetis/accounting/models.py:158
+#: budgetis/accounting/models.py:212
 #, python-format
 msgid "Function %(function)s does not belong to group %(group)s."
 msgstr ""
 
-#: budgetis/accounting/models.py:172
+#: budgetis/accounting/models.py:226
 msgid "MCH1 function"
 msgstr ""
 
-#: budgetis/accounting/models.py:173
+#: budgetis/accounting/models.py:227
 msgid "MCH1 nature"
 msgstr ""
 
-#: budgetis/accounting/models.py:174
+#: budgetis/accounting/models.py:228
 msgid "MCH1 subaccount"
 msgstr ""
 
-#: budgetis/accounting/models.py:175
+#: budgetis/accounting/models.py:229
 msgid "MCH2 function"
 msgstr ""
 
-#: budgetis/accounting/models.py:176
+#: budgetis/accounting/models.py:230
 msgid "MCH2 nature"
 msgstr ""
 
-#: budgetis/accounting/models.py:177
+#: budgetis/accounting/models.py:231
 msgid "MCH2 subaccount"
 msgstr ""
 
-#: budgetis/accounting/models.py:189
+#: budgetis/accounting/models.py:243
 msgid "Account code mapping"
 msgstr ""
 
-#: budgetis/accounting/models.py:190
+#: budgetis/accounting/models.py:244
 msgid "Account code mappings"
 msgstr ""
 
-#: budgetis/accounting/models.py:214
+#: budgetis/accounting/models.py:265
+msgid "MCH1 account"
+msgstr ""
+
+#: budgetis/accounting/models.py:266
+msgid "Balance sheet account"
+msgstr ""
+
+#: budgetis/accounting/models.py:270
+msgid "Transfer to balance sheet"
+msgstr ""
+
+#: budgetis/accounting/models.py:271
+msgid "Transfers to balance sheet"
+msgstr ""
+
+#: budgetis/accounting/models.py:283
 msgid "Charges only"
 msgstr ""
 
-#: budgetis/accounting/models.py:215
+#: budgetis/accounting/models.py:284
 msgid "Revenues only"
 msgstr ""
 
-#: budgetis/accounting/models.py:216
+#: budgetis/accounting/models.py:285
 msgid "Both charges and revenues"
 msgstr ""
 
-#: budgetis/accounting/models.py:222 budgetis/bdi_import/forms.py:18
+#: budgetis/accounting/models.py:291 budgetis/bdi_import/forms.py:18
 #: budgetis/bdi_import/models.py:80 budgetis/finance/models.py:97
-#: budgetis/finance/templates/finance/sankey_rules.html:67
+#: budgetis/finance/templates/finance/sankey_rules.html:102
 msgid "Nature"
 msgstr ""
 
-#: budgetis/accounting/models.py:223 budgetis/finance/models.py:101
-#: budgetis/finance/templates/finance/sankey_rules.html:68
+#: budgetis/accounting/models.py:292 budgetis/finance/models.py:101
+#: budgetis/finance/templates/finance/sankey_rules.html:103
 msgid "Subaccount"
 msgstr ""
 
-#: budgetis/accounting/models.py:225
-#: budgetis/finance/templates/finance/sankey_rules.html:112
-msgid "Label"
-msgstr ""
-
-#: budgetis/accounting/models.py:227
+#: budgetis/accounting/models.py:296 budgetis/accounting/settings_forms.py:42
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:45
 msgid "Group"
 msgstr ""
 
-#: budgetis/accounting/models.py:230 budgetis/bdi_import/models.py:32
-#: budgetis/finance/models.py:16
+#: budgetis/accounting/models.py:299
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:44
+#: budgetis/bdi_import/models.py:32 budgetis/finance/models.py:16
 msgid "Scheme"
 msgstr ""
 
-#: budgetis/accounting/models.py:236
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:26
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:29
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:33
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:126
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:129
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:133
-#: budgetis/accounting/templates/accounting/partials/account_list.html:47
-#: budgetis/accounting/templates/accounting/partials/account_list.html:50
-#: budgetis/accounting/templates/accounting/partials/account_list.html:54
+#: budgetis/accounting/models.py:305
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:43
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:46
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:50
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:144
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:147
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:151
+#: budgetis/accounting/templates/accounting/partials/account_list.html:48
+#: budgetis/accounting/templates/accounting/partials/account_list.html:51
+#: budgetis/accounting/templates/accounting/partials/account_list.html:55
 #: budgetis/accounting/templates/accounting/partials/account_table.html:17
 #: budgetis/accounting/templates/accounting/partials/account_table.html:20
 #: budgetis/accounting/templates/accounting/partials/account_table.html:24
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:26
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:29
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:33
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:126
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:129
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:133
-#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:40
-#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:43
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:43
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:46
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:50
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:144
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:147
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:151
+#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:44
 #: budgetis/accounting/templates/accounting/partials/budget_group_node.html:47
-#: budgetis/accounting/templates/accounting/partials/budget_list.html:45
-#: budgetis/accounting/templates/accounting/partials/budget_list.html:48
-#: budgetis/accounting/templates/accounting/partials/budget_list.html:52
+#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:51
+#: budgetis/accounting/templates/accounting/partials/budget_list.html:46
+#: budgetis/accounting/templates/accounting/partials/budget_list.html:49
+#: budgetis/accounting/templates/accounting/partials/budget_list.html:53
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:37
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:40
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:44
-#: budgetis/accounting/templates/accounting/partials/group_node.html:20
-#: budgetis/accounting/templates/accounting/partials/group_node.html:23
+#: budgetis/accounting/templates/accounting/partials/group_node.html:24
 #: budgetis/accounting/templates/accounting/partials/group_node.html:27
-#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:48
-#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:51
-#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:55
+#: budgetis/accounting/templates/accounting/partials/group_node.html:31
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:59
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:62
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:66
 #: budgetis/bdi_import/models.py:83 budgetis/finance/utils.py:117
 msgid "Charges"
 msgstr ""
 
-#: budgetis/accounting/models.py:237
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:27
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:30
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:34
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:127
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:130
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:134
-#: budgetis/accounting/templates/accounting/partials/account_list.html:48
-#: budgetis/accounting/templates/accounting/partials/account_list.html:51
-#: budgetis/accounting/templates/accounting/partials/account_list.html:55
+#: budgetis/accounting/models.py:306
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:44
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:47
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:51
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:145
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:148
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:152
+#: budgetis/accounting/templates/accounting/partials/account_list.html:49
+#: budgetis/accounting/templates/accounting/partials/account_list.html:52
+#: budgetis/accounting/templates/accounting/partials/account_list.html:56
 #: budgetis/accounting/templates/accounting/partials/account_table.html:18
 #: budgetis/accounting/templates/accounting/partials/account_table.html:21
 #: budgetis/accounting/templates/accounting/partials/account_table.html:25
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:27
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:30
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:34
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:127
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:130
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:134
-#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:41
-#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:44
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:44
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:47
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:51
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:145
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:148
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:152
+#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:45
 #: budgetis/accounting/templates/accounting/partials/budget_group_node.html:48
-#: budgetis/accounting/templates/accounting/partials/budget_list.html:46
-#: budgetis/accounting/templates/accounting/partials/budget_list.html:49
-#: budgetis/accounting/templates/accounting/partials/budget_list.html:53
+#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:52
+#: budgetis/accounting/templates/accounting/partials/budget_list.html:47
+#: budgetis/accounting/templates/accounting/partials/budget_list.html:50
+#: budgetis/accounting/templates/accounting/partials/budget_list.html:54
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:38
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:41
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:45
-#: budgetis/accounting/templates/accounting/partials/group_node.html:21
-#: budgetis/accounting/templates/accounting/partials/group_node.html:24
+#: budgetis/accounting/templates/accounting/partials/group_node.html:25
 #: budgetis/accounting/templates/accounting/partials/group_node.html:28
-#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:49
-#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:52
-#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:56
+#: budgetis/accounting/templates/accounting/partials/group_node.html:32
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:60
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:63
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:67
 #: budgetis/bdi_import/models.py:84 budgetis/finance/utils.py:116
 msgid "Revenues"
 msgstr ""
 
-#: budgetis/accounting/models.py:239
+#: budgetis/accounting/models.py:308
 msgid "Expected type"
 msgstr ""
 
-#: budgetis/accounting/models.py:244
+#: budgetis/accounting/models.py:313
 msgid "Visible in report"
 msgstr ""
 
-#: budgetis/accounting/models.py:254
+#: budgetis/accounting/models.py:323
 msgid "Account"
 msgstr ""
 
-#: budgetis/accounting/models.py:255
+#: budgetis/accounting/models.py:324
+#: budgetis/accounting/templates/accounting/quick/group.html:39
 msgid "Accounts"
 msgstr ""
 
-#: budgetis/accounting/models.py:333
+#: budgetis/accounting/models.py:402
 msgid "Content"
 msgstr ""
 
-#: budgetis/accounting/models.py:337
+#: budgetis/accounting/models.py:406
 msgid "Account Comment"
 msgstr ""
 
-#: budgetis/accounting/models.py:338
+#: budgetis/accounting/models.py:407
 msgid "Account Comments"
 msgstr ""
 
@@ -394,6 +455,36 @@ msgstr ""
 msgid "New"
 msgstr ""
 
+#: budgetis/accounting/settings_forms.py:44
+msgid ""
+"Leave blank for the whole group, or enter an existing five-digit MCH2 "
+"function."
+msgstr ""
+
+#: budgetis/accounting/settings_forms.py:45
+msgid "Function assignments take precedence over the group responsible."
+msgstr ""
+
+#: budgetis/accounting/settings_forms.py:66
+#: budgetis/accounting/templates/accounting/settings/responsibility_form.html:6
+#: budgetis/accounting/templates/accounting/settings/responsibility_form.html:9
+msgid "Responsibility assignment"
+msgstr ""
+
+#: budgetis/accounting/settings_forms.py:81
+msgid "Choose an existing MCH2 function in this group and year."
+msgstr ""
+
+#: budgetis/accounting/settings_forms.py:91
+msgid ""
+"Enable separate Budget and Actuals tables for each function. Labels alone do "
+"not enable the split."
+msgstr ""
+
+#: budgetis/accounting/settings_forms.py:99
+msgid "Group presentation"
+msgstr ""
+
 #: budgetis/accounting/staged_result.py:42
 msgid "Personnel charges"
 msgstr ""
@@ -458,52 +549,57 @@ msgstr ""
 msgid "Extraordinary revenues"
 msgstr ""
 
-#: budgetis/accounting/staged_result.py:215
+#: budgetis/accounting/staged_result.py:212
 msgid "Total operating charges"
 msgstr ""
 
-#: budgetis/accounting/staged_result.py:220
+#: budgetis/accounting/staged_result.py:217
 msgid "Total operating revenues"
 msgstr ""
 
-#: budgetis/accounting/staged_result.py:223
+#: budgetis/accounting/staged_result.py:220
 msgid "Operating result"
 msgstr ""
 
-#: budgetis/accounting/staged_result.py:232
+#: budgetis/accounting/staged_result.py:229
 msgid "Result before extraordinary items"
 msgstr ""
 
-#: budgetis/accounting/staged_result.py:241
+#: budgetis/accounting/staged_result.py:238
 msgid "Total result for the year"
 msgstr ""
 
 #: budgetis/accounting/templates/accounting/account_by_nature.html:6
 #: budgetis/accounting/templates/accounting/account_comments_list.html:12
 #: budgetis/accounting/templates/accounting/account_explorer.html:6
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:17
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:22
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:117
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:122
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:13
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:34
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:39
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:135
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:140
 #: budgetis/accounting/templates/accounting/partials/account_history_modal.html:148
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:9
+#: budgetis/accounting/templates/accounting/quick/account.html:70
+#: budgetis/accounting/templates/accounting/quick/group.html:88
+#: budgetis/accounting/tests/test_views.py:66
 #: budgetis/accounting/views/explore.py:126
-#: budgetis/core/templates/core/home.html:143 budgetis/templates/base.html:113
+#: budgetis/core/templates/core/home.html:159 budgetis/templates/base.html:120
 msgid "Actuals"
 msgstr ""
 
-#: budgetis/accounting/templates/accounting/account_by_nature.html:67
+#: budgetis/accounting/templates/accounting/account_by_nature.html:11
 msgid "Actuals explorer"
 msgstr ""
 
-#: budgetis/accounting/templates/accounting/account_by_nature.html:79
+#: budgetis/accounting/templates/accounting/account_by_nature.html:23
 #: budgetis/accounting/templates/accounting/account_explorer.html:129
-#: budgetis/accounting/templates/accounting/account_staged_result.html:22
-#: budgetis/accounting/templates/accounting/budget_by_nature.html:82
+#: budgetis/accounting/templates/accounting/account_staged_result.html:23
+#: budgetis/accounting/templates/accounting/budget_by_nature.html:23
 #: budgetis/accounting/templates/accounting/budget_explorer.html:130
-#: budgetis/accounting/templates/accounting/budget_staged_result.html:22
-#: budgetis/accounting/templates/accounting/partials/account_list.html:161
+#: budgetis/accounting/templates/accounting/budget_staged_result.html:23
+#: budgetis/accounting/templates/accounting/partials/account_list.html:162
 #: budgetis/accounting/templates/accounting/partials/comments_modal.html:24
-#: budgetis/finance/templates/finance/sankey_rules.html:126
+#: budgetis/finance/templates/finance/sankey_rules.html:184
 msgid "Loading..."
 msgstr ""
 
@@ -515,18 +611,23 @@ msgstr ""
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:120
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:145
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:162
+#: budgetis/accounting/templates/accounting/quick/account.html:77
 msgid "Comments"
 msgstr ""
 
 #: budgetis/accounting/templates/accounting/account_comments_list.html:10
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:19
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:119
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:36
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:137
 #: budgetis/accounting/templates/accounting/partials/account_history_modal.html:160
-#: budgetis/bdi_import/models.py:72
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:13
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:7
+#: budgetis/accounting/templates/accounting/quick/account.html:66
+#: budgetis/accounting/templates/accounting/quick/group.html:87
+#: budgetis/accounting/tests/test_views.py:66 budgetis/bdi_import/models.py:72
 #: budgetis/bdi_import/templates/bdi_import/account_mapping.html:164
-#: budgetis/core/templates/core/home.html:169 budgetis/finance/models.py:10
-#: budgetis/finance/templates/finance/sankey.html:24
-#: budgetis/templates/base.html:146
+#: budgetis/core/templates/core/home.html:193 budgetis/finance/models.py:10
+#: budgetis/finance/templates/finance/sankey.html:25
+#: budgetis/templates/base.html:153
 msgid "Budget"
 msgstr ""
 
@@ -536,26 +637,32 @@ msgstr ""
 
 #: budgetis/accounting/templates/accounting/account_explorer.html:138
 #: budgetis/accounting/templates/accounting/budget_explorer.html:139
+#: budgetis/accounting/templates/accounting/reports/migration.html:17
 #, python-format
 msgid "Municipality of %(city)s"
 msgstr ""
 
 #: budgetis/accounting/templates/accounting/account_explorer.html:140
-#: budgetis/accounting/templates/accounting/partials/account_list.html:36
+#: budgetis/accounting/templates/accounting/partials/account_list.html:37
 #: budgetis/accounting/templates/accounting/partials/account_table.html:8
-#: budgetis/accounting/templates/accounting/partials/group_node.html:11
+#: budgetis/accounting/templates/accounting/partials/group_node.html:15
+#: budgetis/accounting/templates/accounting/quick/account.html:86
 #, python-format
 msgid "Actuals %(year)s"
 msgstr ""
 
 #: budgetis/accounting/templates/accounting/account_staged_result.html:6
 #: budgetis/accounting/templates/accounting/budget_staged_result.html:6
-#: budgetis/templates/base.html:134 budgetis/templates/base.html:167
+#: budgetis/accounting/templates/accounting/partials/staged_result_link.html:8
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:5
+#: budgetis/core/templates/core/home.html:182
+#: budgetis/core/templates/core/home.html:216 budgetis/templates/base.html:141
+#: budgetis/templates/base.html:174
 msgid "Staged result"
 msgstr ""
 
-#: budgetis/accounting/templates/accounting/account_staged_result.html:10
-#: budgetis/accounting/views/explore.py:349
+#: budgetis/accounting/templates/accounting/account_staged_result.html:11
+#: budgetis/accounting/views/explore.py:356
 msgid "Actuals - staged result"
 msgstr ""
 
@@ -578,6 +685,10 @@ msgstr ""
 
 #: budgetis/accounting/templates/accounting/admin/reassign_responsible.html:25
 #: budgetis/accounting/templates/accounting/partials/account_comment_confirm_delete.html:20
+#: budgetis/accounting/templates/accounting/settings/function_split_form.html:65
+#: budgetis/accounting/templates/accounting/settings/responsibility_confirm_delete.html:20
+#: budgetis/accounting/templates/accounting/settings/responsibility_form.html:16
+#: budgetis/finance/templates/finance/partials/sankey_rule_confirm_delete.html:22
 #: budgetis/templates/users/user_admin_edit.html:18
 msgid "Cancel"
 msgstr ""
@@ -588,61 +699,65 @@ msgstr ""
 msgid "Budgets"
 msgstr ""
 
-#: budgetis/accounting/templates/accounting/budget_by_nature.html:70
+#: budgetis/accounting/templates/accounting/budget_by_nature.html:11
 #: budgetis/accounting/templates/accounting/budget_explorer.html:118
 msgid "Budget explorer"
 msgstr ""
 
 #: budgetis/accounting/templates/accounting/budget_explorer.html:141
-#: budgetis/accounting/templates/accounting/partials/account_list.html:38
+#: budgetis/accounting/templates/accounting/partials/account_list.html:39
 #: budgetis/accounting/templates/accounting/partials/account_table.html:10
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:17
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:117
-#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:31
-#: budgetis/accounting/templates/accounting/partials/budget_list.html:36
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:34
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:135
+#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:35
+#: budgetis/accounting/templates/accounting/partials/budget_list.html:37
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:28
-#: budgetis/accounting/templates/accounting/partials/group_node.html:13
+#: budgetis/accounting/templates/accounting/partials/group_node.html:17
+#: budgetis/accounting/templates/accounting/quick/account.html:34
+#: budgetis/accounting/templates/accounting/quick/account.html:84
+#: budgetis/accounting/templates/accounting/quick/lookup.html:38
 #, python-format
 msgid "Budget %(year)s"
 msgstr ""
 
-#: budgetis/accounting/templates/accounting/budget_staged_result.html:10
-#: budgetis/accounting/views/explore.py:310
+#: budgetis/accounting/templates/accounting/budget_staged_result.html:11
+#: budgetis/accounting/views/explore.py:314
 msgid "Budget - staged result"
 msgstr ""
 
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:10
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:10
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:12
+#: budgetis/accounting/views/explore.py:253
+msgid "Actuals by nature"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:15
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:15
+msgid "Detailed by nature"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:17
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:17
+msgid "Summary by nature"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:20
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:20
 msgid "Accounts by nature"
 msgstr ""
 
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:16
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:116
-#: budgetis/accounting/templates/accounting/partials/account_list.html:35
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:33
+#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:134
+#: budgetis/accounting/templates/accounting/partials/account_list.html:36
 #: budgetis/accounting/templates/accounting/partials/account_table.html:7
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:16
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:116
-#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:30
-#: budgetis/accounting/templates/accounting/partials/budget_list.html:35
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:33
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:134
+#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:34
+#: budgetis/accounting/templates/accounting/partials/budget_list.html:36
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:27
-#: budgetis/accounting/templates/accounting/partials/group_node.html:10
-#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:41
+#: budgetis/accounting/templates/accounting/partials/group_node.html:14
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:53
 #: budgetis/templates/users/user_detail.html:42
 msgid "Designation"
-msgstr ""
-
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:171
-#: budgetis/accounting/templates/accounting/partials/account_list.html:94
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:171
-#: budgetis/accounting/templates/accounting/partials/budget_list.html:92
-msgid "Revenue surplus"
-msgstr ""
-
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:190
-#: budgetis/accounting/templates/accounting/partials/account_list.html:107
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:190
-#: budgetis/accounting/templates/accounting/partials/budget_list.html:105
-msgid "Excess expense"
 msgstr ""
 
 #: budgetis/accounting/templates/accounting/partials/account_comment_confirm_delete.html:4
@@ -654,10 +769,14 @@ msgid "Are you sure you want to delete this comment?"
 msgstr ""
 
 #: budgetis/accounting/templates/accounting/partials/account_comment_confirm_delete.html:19
+#: budgetis/accounting/templates/accounting/settings/function_split_form.html:28
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:66
+#: budgetis/accounting/templates/accounting/settings/responsibility_confirm_delete.html:18
 msgid "Delete"
 msgstr ""
 
 #: budgetis/accounting/templates/accounting/partials/account_comment_form.html:6
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:62
 #: budgetis/finance/templates/finance/partials/sankey_rule_form.html:8
 #: budgetis/templates/users/user_management.html:92
 msgid "Edit"
@@ -668,14 +787,16 @@ msgid "comment"
 msgstr ""
 
 #: budgetis/accounting/templates/accounting/partials/account_comment_form.html:22
-#: budgetis/finance/templates/finance/partials/sankey_rule_form.html:34
+#: budgetis/accounting/templates/accounting/settings/function_split_form.html:63
+#: budgetis/accounting/templates/accounting/settings/responsibility_form.html:14
+#: budgetis/finance/templates/finance/partials/sankey_rule_form.html:61
 #: budgetis/templates/users/user_admin_edit.html:16
 #: budgetis/templates/users/user_detail.html:30
 msgid "Save"
 msgstr ""
 
 #: budgetis/accounting/templates/accounting/partials/account_group_block.html:10
-#: budgetis/accounting/templates/accounting/partials/budget_group_block.html:10
+#: budgetis/accounting/templates/accounting/partials/budget_group_block.html:12
 msgid "Responsible: see each row"
 msgstr ""
 
@@ -685,6 +806,8 @@ msgid "History %(code)s – %(lbl)s"
 msgstr ""
 
 #: budgetis/accounting/templates/accounting/partials/account_history_modal.html:10
+#: budgetis/finance/templates/finance/partials/sankey_rule_confirm_delete.html:8
+#: budgetis/finance/templates/finance/partials/sankey_rule_form.html:19
 msgid "Close"
 msgstr ""
 
@@ -711,14 +834,28 @@ msgstr ""
 msgid "Comments:"
 msgstr ""
 
-#: budgetis/accounting/templates/accounting/partials/account_list.html:42
+#: budgetis/accounting/templates/accounting/partials/account_list.html:43
 #: budgetis/accounting/templates/accounting/partials/account_table.html:13
-#: budgetis/accounting/templates/accounting/partials/group_node.html:16
+#: budgetis/accounting/templates/accounting/partials/group_node.html:20
 #, python-format
 msgid "Actuals %(prev_y)s"
 msgstr ""
 
-#: budgetis/accounting/templates/accounting/partials/account_list.html:163
+#: budgetis/accounting/templates/accounting/partials/account_list.html:95
+#: budgetis/accounting/templates/accounting/partials/budget_list.html:93
+#: budgetis/accounting/templates/accounting/partials/nature_totals.html:18
+#: budgetis/accounting/tests/test_views.py:586
+msgid "Revenue surplus"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/partials/account_list.html:108
+#: budgetis/accounting/templates/accounting/partials/budget_list.html:106
+#: budgetis/accounting/templates/accounting/partials/nature_totals.html:37
+#: budgetis/accounting/tests/test_views.py:587
+msgid "Excess expense"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/partials/account_list.html:164
 #: budgetis/accounting/templates/accounting/partials/comments_modal.html:26
 msgid "Loading comments..."
 msgstr ""
@@ -727,26 +864,32 @@ msgstr ""
 msgid "Click to edit"
 msgstr ""
 
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:19
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:119
-#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:33
-#: budgetis/accounting/templates/accounting/partials/budget_list.html:38
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:12
+#: budgetis/accounting/views/explore.py:205
+msgid "Budget by nature"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:36
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:137
+#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:37
+#: budgetis/accounting/templates/accounting/partials/budget_list.html:39
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:30
+#: budgetis/accounting/templates/accounting/quick/group.html:49
 #, python-format
 msgid "Budget %(previous_year)s"
 msgstr ""
 
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:22
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:122
-#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:36
-#: budgetis/accounting/templates/accounting/partials/budget_list.html:41
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:39
+#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:140
+#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:40
+#: budgetis/accounting/templates/accounting/partials/budget_list.html:42
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:33
 #, python-format
 msgid "Actuals %(actuals_year)s"
 msgstr ""
 
-#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:55
-#: budgetis/accounting/templates/accounting/partials/group_node.html:35
+#: budgetis/accounting/templates/accounting/partials/budget_group_node.html:59
+#: budgetis/accounting/templates/accounting/partials/group_node.html:39
 #, python-format
 msgid "Total %(lbl)s"
 msgstr ""
@@ -755,24 +898,309 @@ msgstr ""
 msgid "No comments."
 msgstr ""
 
+#: budgetis/accounting/templates/accounting/partials/financial_report_heading.html:6
+#: budgetis/accounting/tests/test_views.py:67
+msgid "Amounts in CHF"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/partials/nature_totals.html:5
+msgid "Total charges and revenues"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/partials/nature_totals.html:56
+msgid "Balanced totals"
+msgstr ""
+
 #: budgetis/accounting/templates/accounting/partials/staged_result_list.html:12
+msgid "Internal allocations included"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:14
+msgid "Internal allocations excluded"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:25
 #, python-format
 msgid "Budget %(col1_year)s"
 msgstr ""
 
-#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:14
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:27
 #, python-format
 msgid "Actuals %(col1_year)s"
 msgstr ""
 
-#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:16
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:29
 #, python-format
 msgid "Budget %(col2_year)s"
 msgstr ""
 
-#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:17
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:30
 #, python-format
 msgid "Actuals %(col3_year)s"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:77
+msgid "Operating activities"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:79
+msgid "Financing"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:81
+msgid "Extraordinary items"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/partials/staged_result_list.html:112
+msgid "Result: revenues minus charges"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/account.html:19
+#: budgetis/accounting/templates/accounting/quick/group.html:12
+#: budgetis/accounting/templates/accounting/settings/function_splits.html:12
+#: budgetis/accounting/templates/accounting/settings/function_splits.html:18
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:19
+msgid "Search"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/account.html:39
+#: budgetis/accounting/templates/accounting/quick/group.html:52
+#, python-format
+msgid "Actuals %(actual_year)s"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/account.html:43
+#, python-format
+msgid "budget %(amount)s"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/account.html:44
+msgid "variance"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/account.html:54
+#, python-format
+msgid ""
+"The %(year)s actuals are not in Budgetis yet: they are imported once the "
+"year is closed."
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/account.html:58
+msgid "Over the years"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/account.html:95
+msgid "No comment on this account."
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/group.html:27
+#, python-format
+msgid "Charges - budget %(year)s"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/group.html:32
+#, python-format
+msgid "Revenues - budget %(year)s"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/group.html:66
+#, python-format
+msgid "%(counter)s account without any amount"
+msgid_plural "%(counter)s accounts without any amount"
+msgstr[0] ""
+msgstr[1] ""
+
+#: budgetis/accounting/templates/accounting/quick/group.html:82
+msgid "Charges over the years"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/lookup.html:6
+#: budgetis/templates/base.html:110
+msgid "Quick lookup"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/lookup.html:15
+#: budgetis/core/templates/core/home.html:141
+msgid "Search an account or a rubric"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/lookup.html:23
+#: budgetis/core/templates/core/home.html:148
+msgid "IT, salaries, 190.311…"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/lookup.html:34
+msgid "Budget year"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/partials/results.html:4
+msgid "No budget has been imported yet."
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/partials/results.html:8
+#, python-format
+msgid "Nothing found for “%(query)s” in the %(year)s budget."
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/partials/results.html:12
+msgid "My rubrics"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/partials/results.html:26
+msgid ""
+"Type a word from the label (e.g. “IT”, “roads”) or an account code (e.g. "
+"“190” or “190.311”)."
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/partials/results.html:31
+msgid "Rubrics"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/quick/partials/results.html:45
+#, python-format
+msgid "Accounts - budget %(year)s"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/reports/mapping_table.html:19
+msgid "Transfer to balance sheet - fully recharged"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/reports/mapping_table.html:23
+msgid "Balance sheet account to be specified"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/reports/migration.html:50
+msgid "Transferred to the balance sheet"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/reports/migration.html:52
+msgid "Fully recharged operations, without added value."
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/function_split_form.html:14
+msgid ""
+"Disabling the split keeps the labels for later. Functions without a "
+"configured label remain visible under their code."
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/function_split_form.html:18
+msgid "Function labels"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/function_split_form.html:19
+msgid ""
+"Existing functions are suggested below. Fill in the labels you need; leave "
+"unused rows unchanged. Use the empty row to add another function."
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/function_split_form.html:60
+msgid "Add a function"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/function_splits.html:6
+#: budgetis/accounting/templates/accounting/settings/function_splits.html:9
+#: budgetis/templates/base.html:280
+msgid "Functional group splits"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/function_splits.html:10
+msgid ""
+"Choose which level 4 MCH2 groups have a separate table for each five-digit "
+"function, and name those functions. Settings apply to all years."
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/function_splits.html:26
+msgid "Presentation"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/function_splits.html:27
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:48
+msgid "Actions"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/function_splits.html:39
+msgid "Single table"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/function_splits.html:45
+msgid "Configure"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/function_splits.html:51
+msgid "No groups found."
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/pagination.html:4
+msgid "Pagination"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/pagination.html:9
+msgid "Previous"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/pagination.html:16
+msgid "Next"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:6
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:10
+#: budgetis/templates/base.html:274
+msgid "Account responsibles"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:13
+msgid "Add an assignment"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:16
+msgid ""
+"Assignments apply to one year. Function assignments take precedence over the "
+"group responsible, whether or not the group is split into separate tables."
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:28
+msgid "All years"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:36
+msgid "Filter"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:57
+#: budgetis/accounting/templates/accounting/settings/responsibility_confirm_delete.html:10
+msgid "Whole group"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:58
+#: budgetis/accounting/templates/accounting/settings/responsibility_confirm_delete.html:10
+msgid "Unassigned"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/responsibilities.html:72
+msgid "No assignments found."
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/responsibility_confirm_delete.html:6
+#: budgetis/accounting/templates/accounting/settings/responsibility_confirm_delete.html:9
+msgid "Delete assignment"
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/responsibility_confirm_delete.html:12
+msgid ""
+"Deleting this function exception restores the group responsible for that "
+"function."
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/responsibility_confirm_delete.html:14
+msgid ""
+"Deleting the group assignment leaves its functions unassigned, except those "
+"with their own responsible."
+msgstr ""
+
+#: budgetis/accounting/templates/accounting/settings/responsibility_form.html:10
+msgid ""
+"Changing a group responsible preserves its function exceptions. Edit or "
+"delete those exceptions separately."
 msgstr ""
 
 #: budgetis/accounting/templatetags/terminology.py:21
@@ -791,12 +1219,19 @@ msgstr ""
 msgid "Accounts by functional classification"
 msgstr ""
 
-#: budgetis/accounting/views/explore.py:205
-msgid "Budget by nature"
+#: budgetis/accounting/views/settings.py:67
+#: budgetis/accounting/views/settings.py:78
+msgid "Responsibility saved."
 msgstr ""
 
-#: budgetis/accounting/views/explore.py:251
-msgid "Actuals by nature"
+#: budgetis/accounting/views/settings.py:137
+msgid "Group presentation saved."
+msgstr ""
+
+#: budgetis/accounting/views/settings.py:142
+msgid ""
+"Labels saved. The split is disabled: enable 'Split by function' to show "
+"separate budget tables."
 msgstr ""
 
 #: budgetis/bdi_import/admin.py:20
@@ -866,7 +1301,7 @@ msgstr ""
 msgid "Account file"
 msgstr ""
 
-#: budgetis/bdi_import/forms.py:71 budgetis/templates/base.html:186
+#: budgetis/bdi_import/forms.py:71 budgetis/templates/base.html:212
 msgid "Import"
 msgstr ""
 
@@ -882,19 +1317,19 @@ msgstr ""
 msgid "Please upload a CSV or XLSX file."
 msgstr ""
 
-#: budgetis/bdi_import/importers.py:60
+#: budgetis/bdi_import/importers.py:61
 #, python-format
 msgid ""
 "\"%(code)s\" is for a single column holding the full code (e.g. 170.301.2). "
 "It cannot be combined with \"%(function)s\" / \"%(nature)s\" columns."
 msgstr ""
 
-#: budgetis/bdi_import/importers.py:69
+#: budgetis/bdi_import/importers.py:70
 #, python-format
 msgid "\"%(function)s\" and \"%(nature)s\" must both be mapped."
 msgstr ""
 
-#: budgetis/bdi_import/importers.py:75
+#: budgetis/bdi_import/importers.py:76
 #, python-format
 msgid "Map either \"%(code)s\" or both \"%(function)s\" and \"%(nature)s\"."
 msgstr ""
@@ -1131,11 +1566,11 @@ msgstr ""
 msgid "No sufficiently filled data row found."
 msgstr ""
 
-#: budgetis/bdi_import/views.py:32 budgetis/templates/base.html:193
+#: budgetis/bdi_import/views.py:32 budgetis/templates/base.html:219
 msgid "Import from BDI"
 msgstr ""
 
-#: budgetis/bdi_import/views.py:125 budgetis/templates/base.html:200
+#: budgetis/bdi_import/views.py:125 budgetis/templates/base.html:226
 msgid "Import Excel"
 msgstr ""
 
@@ -1200,52 +1635,54 @@ msgstr ""
 msgid "Municipal finances"
 msgstr ""
 
-#: budgetis/core/templates/core/home.html:144
+#: budgetis/core/templates/core/home.html:160
 msgid "Realized accounts"
 msgstr ""
 
-#: budgetis/core/templates/core/home.html:151
-#: budgetis/core/templates/core/home.html:177 budgetis/templates/base.html:120
-#: budgetis/templates/base.html:153
+#: budgetis/core/templates/core/home.html:167
+#: budgetis/core/templates/core/home.html:201 budgetis/templates/base.html:127
+#: budgetis/templates/base.html:160
 msgid "By function"
 msgstr ""
 
-#: budgetis/core/templates/core/home.html:152
+#: budgetis/core/templates/core/home.html:168
+#: budgetis/core/templates/core/home.html:183
 msgid "Actuals N · Budget N · Actuals N-1"
 msgstr ""
 
-#: budgetis/core/templates/core/home.html:158
-#: budgetis/core/templates/core/home.html:185 budgetis/templates/base.html:127
-#: budgetis/templates/base.html:160
+#: budgetis/core/templates/core/home.html:174
+#: budgetis/core/templates/core/home.html:209 budgetis/templates/base.html:134
+#: budgetis/templates/base.html:167
 msgid "By nature"
 msgstr ""
 
-#: budgetis/core/templates/core/home.html:159
-#: budgetis/core/templates/core/home.html:186
+#: budgetis/core/templates/core/home.html:175
+#: budgetis/core/templates/core/home.html:210
 msgid "Aggregated charges & revenues"
 msgstr ""
 
-#: budgetis/core/templates/core/home.html:170
+#: budgetis/core/templates/core/home.html:194
 msgid "Forecasts"
 msgstr ""
 
-#: budgetis/core/templates/core/home.html:178
+#: budgetis/core/templates/core/home.html:202
+#: budgetis/core/templates/core/home.html:217
 msgid "Budget N · Budget N-1 · Actuals N-2"
 msgstr ""
 
-#: budgetis/core/templates/core/home.html:196
+#: budgetis/core/templates/core/home.html:227
 msgid "Analyses & reports"
 msgstr ""
 
-#: budgetis/core/templates/core/home.html:197
+#: budgetis/core/templates/core/home.html:228
 msgid "Cross-cutting views"
 msgstr ""
 
-#: budgetis/core/templates/core/home.html:204 budgetis/templates/base.html:176
+#: budgetis/core/templates/core/home.html:235 budgetis/templates/base.html:186
 msgid "Reporting"
 msgstr ""
 
-#: budgetis/core/templates/core/home.html:205
+#: budgetis/core/templates/core/home.html:236
 msgid "Communal household Sankey · exports"
 msgstr ""
 
@@ -1255,7 +1692,7 @@ msgstr ""
 
 #: budgetis/core/templates/core/home_public.html:71
 #: budgetis/templates/allauth/layouts/entrance.html:13
-#: budgetis/templates/base.html:264
+#: budgetis/templates/base.html:326
 msgid "Sign In"
 msgstr ""
 
@@ -1290,6 +1727,18 @@ msgstr ""
 #: budgetis/finance/builders.py:202
 #, python-format
 msgid "+ %(count)d more"
+msgstr ""
+
+#: budgetis/finance/forms.py:34
+#, python-format
+msgid ""
+"Category %(name)s already exists in %(group)s. Categories are shared by MCH1 "
+"and MCH2."
+msgstr ""
+
+#: budgetis/finance/forms.py:83
+#, python-format
+msgid "Exact code %(code)s already exists in %(category)s (%(scheme)s)."
 msgstr ""
 
 #: budgetis/finance/models.py:11
@@ -1350,7 +1799,6 @@ msgid "To nature"
 msgstr ""
 
 #: budgetis/finance/models.py:72
-#: budgetis/finance/templates/finance/sankey_rules.html:44
 msgid "Priority"
 msgstr ""
 
@@ -1375,7 +1823,7 @@ msgid "Sankey account code rules"
 msgstr ""
 
 #: budgetis/finance/models.py:134
-#: budgetis/finance/templates/finance/sankey_rules.html:54
+#: budgetis/finance/templates/finance/sankey_rules.html:89
 msgid "Function prefix"
 msgstr ""
 
@@ -1388,7 +1836,7 @@ msgid "Sankey function/nature rules"
 msgstr ""
 
 #: budgetis/finance/models.py:161
-#: budgetis/finance/templates/finance/sankey_rules.html:78
+#: budgetis/finance/templates/finance/sankey_rules.html:113
 msgid "Label contains"
 msgstr ""
 
@@ -1404,11 +1852,38 @@ msgstr ""
 msgid "Sankey label rules"
 msgstr ""
 
-#: budgetis/finance/templates/finance/partials/rule_rows_account_code.html:21
-#: budgetis/finance/templates/finance/partials/rule_rows_function_nature.html:21
-#: budgetis/finance/templates/finance/partials/rule_rows_label.html:19
-#: budgetis/finance/templates/finance/partials/rule_rows_nature_range.html:21
+#: budgetis/finance/templates/finance/partials/rule_actions.html:12
+#: budgetis/finance/templates/finance/partials/rule_actions.html:13
+msgid "Edit rule"
+msgstr ""
+
+#: budgetis/finance/templates/finance/partials/rule_actions.html:21
+#: budgetis/finance/templates/finance/partials/rule_actions.html:22
+#: budgetis/finance/templates/finance/partials/sankey_rule_confirm_delete.html:4
+#: budgetis/finance/templates/finance/partials/sankey_rule_confirm_delete.html:23
+#: budgetis/finance/tests/test_views.py:521
+msgid "Delete rule"
+msgstr ""
+
+#: budgetis/finance/templates/finance/partials/rule_rows_account_code.html:14
+#: budgetis/finance/templates/finance/partials/rule_rows_function_nature.html:14
+#: budgetis/finance/templates/finance/partials/rule_rows_label.html:12
+#: budgetis/finance/templates/finance/partials/rule_rows_nature_range.html:14
+#: budgetis/finance/tests/test_views.py:551
 msgid "No rule for this scheme yet."
+msgstr ""
+
+#: budgetis/finance/templates/finance/partials/sankey_rule_confirm_delete.html:18
+#, python-format
+msgid ""
+"Remove this rule from %(scheme)s? Matching accounts may move to another "
+"category or disappear from the Sankey."
+msgstr ""
+
+#: budgetis/finance/templates/finance/partials/sankey_rule_confirm_delete.html:19
+msgid ""
+"This only removes the classification rule. Accounts and their amounts stay "
+"unchanged."
 msgstr ""
 
 #: budgetis/finance/templates/finance/partials/sankey_rule_form.html:6
@@ -1420,11 +1895,47 @@ msgstr ""
 msgid "category"
 msgstr ""
 
-#: budgetis/finance/templates/finance/sankey.html:33
-msgid "Settings"
+#: budgetis/finance/templates/finance/partials/sankey_rule_form.html:23
+msgid ""
+"Categories are shared by MCH1 and MCH2. After saving, add rules for the "
+"selected scheme to assign accounts to this category."
+msgstr ""
+
+#: budgetis/finance/templates/finance/partials/sankey_rule_form.html:25
+#: budgetis/finance/views.py:437
+msgid "Flow group"
+msgstr ""
+
+#: budgetis/finance/templates/finance/partials/sankey_rule_form.html:42
+msgid "View existing rule"
+msgstr ""
+
+#: budgetis/finance/templates/finance/partials/sankey_rule_form.html:56
+msgid "View existing category"
+msgstr ""
+
+#: budgetis/finance/templates/finance/sankey.html:36
+msgid "Preparing image…"
+msgstr ""
+
+#: budgetis/finance/templates/finance/sankey.html:37
+msgid ""
+"The image could not be created. Try again or download the SankeyMATIC file."
+msgstr ""
+
+#: budgetis/finance/templates/finance/sankey.html:38
+msgid "No data for this selection."
 msgstr ""
 
 #: budgetis/finance/templates/finance/sankey.html:39
+msgid "Download the SankeyMATIC image in Huge (6×) resolution"
+msgstr ""
+
+#: budgetis/finance/templates/finance/sankey.html:51
+msgid "Settings"
+msgstr ""
+
+#: budgetis/finance/templates/finance/sankey.html:57
 msgid "Données non disponibles."
 msgstr ""
 
@@ -1432,52 +1943,145 @@ msgstr ""
 msgid "Sankey configuration"
 msgstr ""
 
-#: budgetis/finance/templates/finance/sankey_rules.html:14
+#: budgetis/finance/templates/finance/sankey_rules.html:20
+#: budgetis/finance/templates/finance/sankey_rules.html:52
+msgid "Add a category"
+msgstr ""
+
+#: budgetis/finance/templates/finance/sankey_rules.html:25
 #, python-format
 msgid "Switch to %(other)s"
 msgstr ""
 
-#: budgetis/finance/templates/finance/sankey_rules.html:18
+#: budgetis/finance/templates/finance/sankey_rules.html:29
 msgid "Back to Sankey"
 msgstr ""
 
-#: budgetis/finance/templates/finance/sankey_rules.html:35
-msgid "Edit category"
+#: budgetis/finance/templates/finance/sankey_rules.html:36
+msgid "How accounts are assigned"
+msgstr ""
+
+#: budgetis/finance/templates/finance/sankey_rules.html:37
+msgid ""
+"Each account goes to the category of the first matching rule: exact code, "
+"then function + nature, then label, then nature range. Matching is checked "
+"across all categories in the selected scheme."
 msgstr ""
 
 #: budgetis/finance/templates/finance/sankey_rules.html:38
+msgid ""
+"Priority only decides between overlapping nature ranges: the smallest number "
+"wins. For example, nature 3612 with priority 10 wins over a general "
+"3000-3999 range with priority 100. Without overlap, priority has no effect."
+msgstr ""
+
+#: budgetis/finance/templates/finance/sankey_rules.html:39
+msgid ""
+"Category order controls display, not rule matching. Within a category, "
+"separate rules are alternatives: an account does not need to match every "
+"rule."
+msgstr ""
+
+#: budgetis/finance/templates/finance/sankey_rules.html:69
+msgid "Edit category"
+msgstr ""
+
+#: budgetis/finance/templates/finance/sankey_rules.html:73
 msgid "Nature ranges"
 msgstr ""
 
-#: budgetis/finance/templates/finance/sankey_rules.html:42
-#: budgetis/finance/templates/finance/sankey_rules.html:55
+#: budgetis/finance/templates/finance/sankey_rules.html:77
+#: budgetis/finance/templates/finance/sankey_rules.html:90
 msgid "From"
 msgstr ""
 
-#: budgetis/finance/templates/finance/sankey_rules.html:43
-#: budgetis/finance/templates/finance/sankey_rules.html:56
+#: budgetis/finance/templates/finance/sankey_rules.html:78
+#: budgetis/finance/templates/finance/sankey_rules.html:91
 msgid "To"
 msgstr ""
 
-#: budgetis/finance/templates/finance/sankey_rules.html:50
-#: budgetis/finance/templates/finance/sankey_rules.html:98
+#: budgetis/finance/templates/finance/sankey_rules.html:79
+#: budgetis/finance/views.py:53
+msgid "Priority (smallest first)"
+msgstr ""
+
+#: budgetis/finance/templates/finance/sankey_rules.html:85
+#: budgetis/finance/templates/finance/sankey_rules.html:135
 msgid "Function + nature"
 msgstr ""
 
-#: budgetis/finance/templates/finance/sankey_rules.html:62
+#: budgetis/finance/templates/finance/sankey_rules.html:97
 msgid "Exact codes"
 msgstr ""
 
-#: budgetis/finance/templates/finance/sankey_rules.html:74
+#: budgetis/finance/templates/finance/sankey_rules.html:109
 msgid "Labels"
 msgstr ""
 
-#: budgetis/finance/templates/finance/sankey_rules.html:91
+#: budgetis/finance/templates/finance/sankey_rules.html:128
 msgid "Nature range"
 msgstr ""
 
-#: budgetis/finance/templates/finance/sankey_rules.html:105
+#: budgetis/finance/templates/finance/sankey_rules.html:142
 msgid "Exact code"
+msgstr ""
+
+#: budgetis/finance/templates/finance/sankey_rules.html:158
+#: budgetis/finance/templates/finance/sankey_rules.html:160
+msgid "Groups"
+msgstr ""
+
+#: budgetis/finance/views.py:55
+msgid "First nature included in the range."
+msgstr ""
+
+#: budgetis/finance/views.py:56
+msgid ""
+"Last nature included. Use the same value as the start to match a single "
+"nature."
+msgstr ""
+
+#: budgetis/finance/views.py:58
+msgid ""
+"Used only when nature ranges overlap, even across categories. A smaller "
+"number wins (10 before 100). Exact-code, function/nature and label rules "
+"always come before nature ranges. Avoid equal priorities for overlapping "
+"ranges."
+msgstr ""
+
+#: budgetis/finance/views.py:70
+msgid ""
+"Matches functions starting with this code: 9630 also matches 96301 and 96302."
+msgstr ""
+
+#: budgetis/finance/views.py:71
+msgid ""
+"Both ends of the range are included. The function prefix and nature must "
+"both match."
+msgstr ""
+
+#: budgetis/finance/views.py:80
+msgid ""
+"Full function code, not a prefix. This rule is checked before other rule "
+"types."
+msgstr ""
+
+#: budgetis/finance/views.py:89
+msgid ""
+"Matches part of the account label, ignoring case. Checked before nature "
+"ranges."
+msgstr ""
+
+#: budgetis/finance/views.py:440
+msgid ""
+"Choose Intercommunality for an interco, or another group for other "
+"categories."
+msgstr ""
+
+#: budgetis/finance/views.py:444 budgetis/finance/views.py:484
+msgid ""
+"Display order within this flow group (smallest first). Does not affect which "
+"accounts match the category."
 msgstr ""
 
 #: budgetis/templates/admin/base_site.html:26
@@ -1485,20 +2089,28 @@ msgstr ""
 msgid "Budgetis v%(version)s"
 msgstr ""
 
-#: budgetis/templates/base.html:236
-msgid "Admin"
+#: budgetis/templates/base.html:267
+msgid "Platform settings"
 msgstr ""
 
-#: budgetis/templates/base.html:244
+#: budgetis/templates/base.html:286
 #: budgetis/templates/users/user_management.html:62 budgetis/users/apps.py:9
 msgid "Users"
 msgstr ""
 
-#: budgetis/templates/base.html:252
+#: budgetis/templates/base.html:293
+msgid "Sankey settings"
+msgstr ""
+
+#: budgetis/templates/base.html:303
+msgid "Admin"
+msgstr ""
+
+#: budgetis/templates/base.html:314
 msgid "My Profile"
 msgstr ""
 
-#: budgetis/templates/base.html:258
+#: budgetis/templates/base.html:320
 msgid "Sign Out"
 msgstr ""
 
@@ -1652,7 +2264,7 @@ msgstr ""
 msgid "This email has already been taken."
 msgstr ""
 
-#: budgetis/users/tests/test_views.py:88 budgetis/users/views.py:78
+#: budgetis/users/tests/test_views.py:89 budgetis/users/views.py:78
 msgid "Information successfully updated"
 msgstr ""
 
@@ -1687,306 +2299,4 @@ msgstr ""
 #: budgetis/users/views.py:204
 #, python-format
 msgid "%(user)s is now part of the Bourse."
-msgstr ""
-
-msgid "Split by function"
-msgstr ""
-
-msgid "Function split"
-msgstr ""
-
-msgid "Function splits"
-msgstr ""
-
-msgid "Only level 4 MCH2 groups can be split by function."
-msgstr ""
-
-msgid "Function category"
-msgstr ""
-
-msgid "Function categories"
-msgstr ""
-
-msgid "Function must be a five-digit code belonging to the split group."
-msgstr ""
-
-msgid "Leave blank for the whole group, or enter an existing five-digit MCH2 function."
-msgstr ""
-
-msgid "Function assignments take precedence over the group responsible."
-msgstr ""
-
-msgid "Responsibility assignment"
-msgstr ""
-
-msgid "Choose an existing MCH2 function in this group and year."
-msgstr ""
-
-msgid "Group presentation"
-msgstr ""
-
-msgid "Disabling the split keeps the labels for later. Functions without a configured label remain visible under their code."
-msgstr ""
-
-msgid "Function labels"
-msgstr ""
-
-msgid "Existing functions are suggested below. Fill in the labels you need; leave unused rows unchanged. Use the empty row to add another function."
-msgstr ""
-
-msgid "Add a function"
-msgstr ""
-
-msgid "Functional group splits"
-msgstr ""
-
-msgid "Choose which level 4 MCH2 groups have a separate table for each five-digit function, and name those functions. Settings apply to all years."
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Presentation"
-msgstr ""
-
-msgid "Actions"
-msgstr ""
-
-msgid "Single table"
-msgstr ""
-
-msgid "Configure"
-msgstr ""
-
-msgid "No groups found."
-msgstr ""
-
-msgid "Pagination"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "Account responsibles"
-msgstr ""
-
-msgid "Add an assignment"
-msgstr ""
-
-msgid "Assignments apply to one year. Function assignments take precedence over the group responsible, whether or not the group is split into separate tables."
-msgstr ""
-
-msgid "All years"
-msgstr ""
-
-msgid "Filter"
-msgstr ""
-
-msgid "Whole group"
-msgstr ""
-
-msgid "Unassigned"
-msgstr ""
-
-msgid "No assignments found."
-msgstr ""
-
-msgid "Delete assignment"
-msgstr ""
-
-msgid "Deleting this function exception restores the group responsible for that function."
-msgstr ""
-
-msgid "Deleting the group assignment leaves its functions unassigned, except those with their own responsible."
-msgstr ""
-
-msgid "Changing a group responsible preserves its function exceptions. Edit or delete those exceptions separately."
-msgstr ""
-
-msgid "Responsibility saved."
-msgstr ""
-
-msgid "Group presentation saved."
-msgstr ""
-
-msgid "Platform settings"
-msgstr ""
-
-msgid "Sankey settings"
-msgstr ""
-
-msgid "Groups"
-msgstr ""
-
-msgid "Priority (smallest first)"
-msgstr ""
-
-msgid "First nature included in the range."
-msgstr ""
-
-msgid "Last nature included. Use the same value as the start to match a single nature."
-msgstr ""
-
-msgid "Used only when nature ranges overlap, even across categories. A smaller number wins (10 before 100). Exact-code, function/nature and label rules always come before nature ranges. Avoid equal priorities for overlapping ranges."
-msgstr ""
-
-msgid "Matches functions starting with this code: 9630 also matches 96301 and 96302."
-msgstr ""
-
-msgid "Both ends of the range are included. The function prefix and nature must both match."
-msgstr ""
-
-msgid "Full function code, not a prefix. This rule is checked before other rule types."
-msgstr ""
-
-msgid "Matches part of the account label, ignoring case. Checked before nature ranges."
-msgstr ""
-
-msgid "Display order within this flow group (smallest first). Does not affect which accounts match the category."
-msgstr ""
-
-msgid "How accounts are assigned"
-msgstr ""
-
-msgid "Each account goes to the category of the first matching rule: exact code, then function + nature, then label, then nature range. Matching is checked across all categories in the selected scheme."
-msgstr ""
-
-msgid "Priority only decides between overlapping nature ranges: the smallest number wins. For example, nature 3612 with priority 10 wins over a general 3000-3999 range with priority 100. Without overlap, priority has no effect."
-msgstr ""
-
-msgid "Category order controls display, not rule matching. Within a category, separate rules are alternatives: an account does not need to match every rule."
-msgstr ""
-
-msgid "Add a category"
-msgstr ""
-
-msgid "Flow group"
-msgstr ""
-
-msgid "Choose Intercommunality for an interco, or another group for other categories."
-msgstr ""
-
-msgid "Categories are shared by MCH1 and MCH2. After saving, add rules for the selected scheme to assign accounts to this category."
-msgstr ""
-
-msgid "Labels saved. The split is disabled: enable 'Split by function' to show separate budget tables."
-msgstr ""
-
-msgid "Enable separate Budget and Actuals tables for each function. Labels alone do not enable the split."
-msgstr ""
-
-msgid "MCH1 account"
-msgstr ""
-
-msgid "Balance sheet account"
-msgstr ""
-
-msgid "Transfer to balance sheet"
-msgstr ""
-
-msgid "Transfers to balance sheet"
-msgstr ""
-
-msgid "Transfer to balance sheet - fully recharged"
-msgstr ""
-
-msgid "Balance sheet account to be specified"
-msgstr ""
-
-msgid "Transferred to the balance sheet"
-msgstr ""
-
-msgid "Fully recharged operations, without added value."
-msgstr ""
-
-msgid "Delete rule"
-msgstr ""
-
-msgid "Edit rule"
-msgstr ""
-
-#, python-format
-msgid "Remove this rule from %(scheme)s? Matching accounts may move to another category or disappear from the Sankey."
-msgstr ""
-
-msgid "This only removes the classification rule. Accounts and their amounts stay unchanged."
-msgstr ""
-
-#, python-format
-msgid "Exact code %(code)s already exists in %(category)s (%(scheme)s)."
-msgstr ""
-
-msgid "View existing rule"
-msgstr ""
-
-#, python-format
-msgid "Category %(name)s already exists in %(group)s. Categories are shared by MCH1 and MCH2."
-msgstr ""
-
-msgid "View existing category"
-msgstr ""
-
-#: budgetis/finance/templates/finance/sankey.html
-msgid "Preparing image…"
-msgstr ""
-
-#: budgetis/finance/templates/finance/sankey.html
-msgid "The image could not be created. Try again or download the SankeyMATIC file."
-msgstr ""
-
-#: budgetis/finance/templates/finance/sankey.html
-msgid "No data for this selection."
-msgstr ""
-
-#: budgetis/finance/templates/finance/sankey.html
-msgid "Download the SankeyMATIC image in Huge (6×) resolution"
-msgstr ""
-
-#: budgetis/accounting/templates/accounting/partials/financial_report_heading.html
-msgid "Amounts in CHF"
-msgstr ""
-
-#: budgetis/accounting/templates/accounting/partials/staged_result_list.html
-msgid "Internal allocations included"
-msgstr ""
-
-#: budgetis/accounting/templates/accounting/partials/staged_result_list.html
-msgid "Internal allocations excluded"
-msgstr ""
-
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html
-msgid "Detailed by nature"
-msgstr ""
-
-#: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html
-#: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html
-msgid "Summary by nature"
-msgstr ""
-
-#: budgetis/accounting/templates/accounting/partials/staged_result_list.html
-msgid "Operating activities"
-msgstr ""
-
-#: budgetis/accounting/templates/accounting/partials/staged_result_list.html
-msgid "Financing"
-msgstr ""
-
-#: budgetis/accounting/templates/accounting/partials/staged_result_list.html
-msgid "Extraordinary items"
-msgstr ""
-
-#: budgetis/accounting/templates/accounting/partials/staged_result_list.html
-msgid "Result: revenues minus charges"
-msgstr ""
-
-#: budgetis/accounting/templates/accounting/partials/nature_totals.html
-msgid "Total charges and revenues"
-msgstr ""
-
-#: budgetis/accounting/templates/accounting/partials/nature_totals.html
-msgid "Balanced totals"
 msgstr ""

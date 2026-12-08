@@ -1,0 +1,64 @@
+{% load i18n money %}
+
+{% if not year %}
+  <p class="quick-hint">{% translate "No budget has been imported yet." %}</p>
+{% elif not results or results.is_empty %}
+  {% if query|length >= min_query_length %}
+    <p class="quick-hint">
+      {% blocktranslate %}Nothing found for “{{ query }}” in the {{ year }} budget.{% endblocktranslate %}
+    </p>
+  {% endif %}
+  {% if my_groups %}
+    <h2 class="quick-section-title">{% translate "My rubrics" %}</h2>
+    <ul class="quick-list">
+      {% for group in my_groups %}
+        <li>
+          <a class="quick-item"
+             href="{% url 'accounting:quick-group' group.pk %}?year={{ year }}">
+            <span class="quick-code">{{ group.code }}</span>
+            <span class="quick-label">{{ group.label }}</span>
+            <i class="bi bi-chevron-right quick-chevron" aria-hidden="true"></i>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% elif query|length < min_query_length %}
+    <p class="quick-hint">
+      {% translate "Type a word from the label (e.g. “IT”, “roads”) or an account code (e.g. “190” or “190.311”)." %}
+    </p>
+  {% endif %}
+{% else %}
+  {% if results.groups %}
+    <h2 class="quick-section-title">{% translate "Rubrics" %}</h2>
+    <ul class="quick-list">
+      {% for group in results.groups %}
+        <li>
+          <a class="quick-item"
+             href="{% url 'accounting:quick-group' group.pk %}?year={{ year }}">
+            <span class="quick-code">{{ group.code }}</span>
+            <span class="quick-label">{{ group.label }}</span>
+            <i class="bi bi-chevron-right quick-chevron" aria-hidden="true"></i>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if results.accounts %}
+    <h2 class="quick-section-title">{% blocktranslate %}Accounts - budget {{ year }}{% endblocktranslate %}</h2>
+    <ul class="quick-list">
+      {% for account in results.accounts %}
+        <li>
+          <a class="quick-item"
+             href="{% url 'accounting:quick-account' account.pk %}?year={{ year }}">
+            <span class="quick-code">{{ account.full_code }}</span>
+            <span class="quick-label">
+              {{ account.label }}
+              {% if account.group %}<small>{{ account.group.label }}</small>{% endif %}
+            </span>
+            <span class="quick-amount{% if not account.absolute_value %} is-zero{% endif %}">{{ account.absolute_value|format_money }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endif %}

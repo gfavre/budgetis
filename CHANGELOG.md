@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Quick lookup (mobile)**: a phone-first page to answer "what is the budget
+  of X this year?". Search by label word or account code, then open a rubric
+  (budget total, accounts with budget N, budget N-1 and last actuals) or an
+  account (budget N, last actuals and variance, simple per-year bars instead
+  of charts, all comments). Rubrics the user is responsible for are listed by
+  default. Reachable from the navbar and a search box on the home page.
+- Phones: the main content card uses the full screen width.
+
 ## [1.10.3] - 2026-10-14
 
 ### Fixed

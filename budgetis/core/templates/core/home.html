@@ -134,6 +134,22 @@
     {{ config.commune_name }}
     <span class="fw-light text-muted fs-4">— {% trans "Municipal finances" %}</span>
   </h1>
+  <form class="quick-search home-quick-search"
+        method="get"
+        action="{% url 'accounting:quick-lookup' %}"
+        role="search">
+    <label for="home-quick-query" class="visually-hidden">{% trans "Search an account or a rubric" %}</label>
+    <div class="quick-search-field">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input id="home-quick-query"
+             class="form-control"
+             type="search"
+             name="q"
+             placeholder="{% trans 'IT, salaries, 190.311…' %}"
+             autocomplete="off"
+             enterkeyhint="search" />
+    </div>
+  </form>
   <div class="dashboard">
     <!-- Comptes -->
     <div class="dashboard-panel panel-comptes">

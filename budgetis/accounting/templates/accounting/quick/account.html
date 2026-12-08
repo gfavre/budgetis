@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% load i18n money %}
+
+{% block title %}
+  {{ account.full_code }} {{ account.label }} | Budgetis
+{% endblock title %}
+{% block content %}
+  <div class="quick">
+    {% if account.group %}
+      <a class="quick-back"
+         href="{% url 'accounting:quick-group' account.group.pk %}?year={{ year }}">
+        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        {{ account.group.code }} {{ account.group.label }}
+      </a>
+    {% else %}
+      <a class="quick-back"
+         href="{% url 'accounting:quick-lookup' %}?year={{ year }}">
+        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        {% translate "Search" %}
+      </a>
+    {% endif %}
+    <header class="quick-header">
+      <span class="quick-code">{{ account.full_code }}</span>
+      <h1>{{ account.label }}</h1>
+      {% if responsible %}
+        <p class="quick-meta">
+          <i class="bi bi-person" aria-hidden="true"></i>
+          {{ responsible }}
+        </p>
+      {% endif %}
+    </header>
+    <section class="quick-figures">
+      <div class="quick-figure is-main">
+        <span class="quick-figure-label">{% blocktranslate %}Budget {{ year }}{% endblocktranslate %}</span>
+        <span class="quick-figure-value">{{ budget|format_money|default:"–" }}</span>
+      </div>
+      {% if actual_year %}
+        <div class="quick-figure">
+          <span class="quick-figure-label">{% blocktranslate %}Actuals {{ actual_year }}{% endblocktranslate %}</span>
+          <span class="quick-figure-value">{{ actual|format_money|default:"–" }}</span>
+          {% if actual_variance is not None %}
+            <span class="quick-figure-note">
+              {% blocktranslate with amount=actual_year_budget|format_money %}budget {{ amount }}{% endblocktranslate %}
+              · {% translate "variance" %}
+              {% if actual_variance > 0 %}+{% endif %}{{ actual_variance|format_money }}
+            </span>
+          {% endif %}
+        </div>
+      {% endif %}
+    </section>
+    {% if not has_current_actuals %}
+      <p class="quick-hint">
+        <i class="bi bi-info-circle" aria-hidden="true"></i>
+        {% blocktranslate %}The {{ year }} actuals are not in Budgetis yet: they are imported once the year is closed.{% endblocktranslate %}
+      </p>
+    {% endif %}
+    {% if figures %}
+      <h2 class="quick-section-title">{% translate "Over the years" %}</h2>
+      <ul class="quick-bars">
+        {% for row in figures %}
+          <li class="quick-bars-row">
+            <span class="quick-bars-year">{{ row.year }}</span>
+            <div class="quick-bars-pair">
+              <div class="quick-bar is-budget">
+                <span class="quick-bar-fill" style="width: {{ row.budget_width }}%"></span>
+                <span class="quick-bar-text">{% translate "Budget" %} {{ row.budget|format_money|default:"–" }}</span>
+              </div>
+              <div class="quick-bar is-actual">
+                <span class="quick-bar-fill" style="width: {{ row.actual_width }}%"></span>
+                <span class="quick-bar-text">{% translate "Actuals" %} {{ row.actual|format_money|default:"–" }}</span>
+              </div>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <h2 class="quick-section-title">{% translate "Comments" %}</h2>
+    {% if comments %}
+      <ul class="quick-comments">
+        {% for comment in comments %}
+          <li>
+            <span class="quick-comment-meta">
+              {% if comment.account.is_budget %}
+                {% blocktranslate with year=comment.account.year %}Budget {{ year }}{% endblocktranslate %}
+              {% else %}
+                {% blocktranslate with year=comment.account.year %}Actuals {{ year }}{% endblocktranslate %}
+              {% endif %}
+              {% if comment.author %}· {{ comment.author }}{% endif %}
+            </span>
+            {{ comment.content|linebreaksbr }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="quick-hint">{% translate "No comment on this account." %}</p>
+    {% endif %}
+  </div>
+{% endblock content %}

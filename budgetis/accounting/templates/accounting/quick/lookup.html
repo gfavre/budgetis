@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}
+  {% translate "Quick lookup" %} | Budgetis
+{% endblock title %}
+{% block content %}
+  <div class="quick">
+    <form class="quick-search"
+          method="get"
+          action="{% url 'accounting:quick-lookup' %}"
+          role="search">
+      <input type="hidden" name="year" value="{{ year }}" />
+      <label for="quick-query" class="visually-hidden">{% translate "Search an account or a rubric" %}</label>
+      <div class="quick-search-field">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input id="quick-query"
+               class="form-control"
+               type="search"
+               name="q"
+               value="{{ query }}"
+               placeholder="{% translate 'IT, salaries, 190.311…' %}"
+               autocomplete="off"
+               autofocus
+               enterkeyhint="search"
+               hx-get="{% url 'accounting:quick-results' %}"
+               hx-trigger="input changed delay:250ms, search"
+               hx-include="closest form"
+               hx-target="#quick-results" />
+      </div>
+    </form>
+    {% if years %}
+      <nav class="quick-years" aria-label="{% translate 'Budget year' %}">
+        {% for option in years %}
+          <a class="quick-chip{% if option == year %} is-active{% endif %}"
+             href="?year={{ option }}&amp;q={{ query|urlencode }}"
+             {% if option == year %}aria-current="true"{% endif %}>{% blocktranslate with year=option %}Budget {{ year }}{% endblocktranslate %}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+    <div id="quick-results">{% include "accounting/quick/partials/results.html" %}</div>
+  </div>
+{% endblock content %}

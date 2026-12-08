@@ -19,6 +19,10 @@ from .views.explore import BudgetPartialView
 from .views.explore import BudgetStagedResultPartialView
 from .views.explore import BudgetStagedResultView
 from .views.history import account_history_modal
+from .views.quick import QuickAccountView
+from .views.quick import QuickGroupView
+from .views.quick import QuickLookupView
+from .views.quick import QuickResultsView
 from .views.reports import MigrationReportView
 from .views.settings import FunctionSplitSettingsView
 from .views.settings import FunctionSplitUpdateView
@@ -31,6 +35,10 @@ from .views.settings import ResponsibilityUpdateView
 app_name = "accounting"
 
 urlpatterns = [
+    path("quick/", QuickLookupView.as_view(), name="quick-lookup"),
+    path("quick/results/", QuickResultsView.as_view(), name="quick-results"),
+    path("quick/groups/<int:pk>/", QuickGroupView.as_view(), name="quick-group"),
+    path("quick/accounts/<int:pk>/", QuickAccountView.as_view(), name="quick-account"),
     path("reports/mch2-migration/", MigrationReportView.as_view(), name="mch2-migration-report"),
     path("settings/responsibilities/", ResponsibilitySettingsView.as_view(), name="responsibility-settings"),
     path("settings/responsibilities/add/", ResponsibilityCreateView.as_view(), name="responsibility-add"),

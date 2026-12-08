@@ -16,7 +16,7 @@ from ..scheme_transition import classify_mch2_account
 from ..scheme_transition import first_mch2_year
 
 
-def _transition_year() -> int | None:
+def scheme_switch_year() -> int | None:
     known_years = [
         year
         for year in (
@@ -55,7 +55,7 @@ def _pre_transition_value(origin: AccountOrigin, year: int, *, is_budget: bool) 
     )
 
 
-def _series(
+def account_series(
     account: Account, origin: AccountOrigin | None, transition_year: int | None, years: list[int]
 ) -> tuple[list, list]:
     comptes = []
@@ -78,7 +78,7 @@ def _series(
     return comptes, budgets
 
 
-def _history_years(account: Account) -> list[int]:
+def history_years(account: Account) -> list[int]:
     if account.scheme == ChartScheme.MCH2:
         # A stable axis (not just this account's own years) so a split account
         # still shows its pre-transition years as a visible gap.
@@ -159,15 +159,15 @@ def account_history_modal(request, account_id):
     pre_mch2_origins: list[dict] = []
     if account.scheme == ChartScheme.MCH2:
         origin = classify_mch2_account(account.function, account.nature, account.sub_account)
-        transition_year = _transition_year()
+        transition_year = scheme_switch_year()
         if origin.kind == MappingKind.SPLIT:
             current = (account.function, account.nature, account.sub_account)
             split_origins = _with_split_destinations(_origin_entries(origin), current)
         elif origin.kind in (MappingKind.ONE_TO_ONE, MappingKind.MERGE):
             pre_mch2_origins = _origin_entries(origin)
 
-    years = _history_years(account)
-    comptes, budgets = _series(account, origin, transition_year, years)
+    years = history_years(account)
+    comptes, budgets = account_series(account, origin, transition_year, years)
 
     comments = AccountComment.objects.filter(
         account__scheme=account.scheme,
