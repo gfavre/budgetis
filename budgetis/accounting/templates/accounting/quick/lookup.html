@@ -24,8 +24,9 @@
                autocomplete="off"
                autofocus
                enterkeyhint="search"
-               hx-get="{% url 'accounting:quick-results' %}"
+               hx-get="{% url 'accounting:quick-lookup' %}"
                hx-trigger="input changed delay:250ms, search"
+               hx-replace-url="true"
                hx-include="closest form"
                hx-target="#quick-results" />
       </div>

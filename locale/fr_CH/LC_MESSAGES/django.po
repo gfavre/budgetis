@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 08:58+0100\n"
+"POT-Creation-Date: 2026-12-08 13:28+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -57,7 +57,7 @@ msgstr "- Sélectionnez l'année -"
 #: budgetis/accounting/forms.py:50 budgetis/accounting/forms.py:78
 #: budgetis/accounting/forms.py:149 budgetis/accounting/models.py:289
 #: budgetis/accounting/settings_forms.py:34
-#: budgetis/accounting/templates/accounting/quick/group.html:86
+#: budgetis/accounting/templates/accounting/quick/group.html:87
 #: budgetis/accounting/templates/accounting/settings/responsibilities.html:26
 #: budgetis/accounting/templates/accounting/settings/responsibilities.html:43
 #: budgetis/bdi_import/forms.py:16 budgetis/bdi_import/models.py:26
@@ -361,7 +361,7 @@ msgid "Account"
 msgstr "Compte"
 
 #: budgetis/accounting/models.py:324
-#: budgetis/accounting/templates/accounting/quick/group.html:39
+#: budgetis/accounting/templates/accounting/quick/group.html:40
 msgid "Accounts"
 msgstr "Comptes"
 
@@ -595,11 +595,12 @@ msgstr "Résultat total du compte de résultats"
 #: budgetis/accounting/templates/accounting/partials/account_by_nature_list.html:140
 #: budgetis/accounting/templates/accounting/partials/account_history_modal.html:148
 #: budgetis/accounting/templates/accounting/partials/staged_result_list.html:9
-#: budgetis/accounting/templates/accounting/quick/account.html:70
-#: budgetis/accounting/templates/accounting/quick/group.html:88
+#: budgetis/accounting/templates/accounting/quick/account.html:71
+#: budgetis/accounting/templates/accounting/quick/group.html:89
 #: budgetis/accounting/tests/test_views.py:66
 #: budgetis/accounting/views/explore.py:126
-#: budgetis/core/templates/core/home.html:159 budgetis/templates/base.html:120
+#: budgetis/core/templates/core/home.html:80
+#: budgetis/core/templates/core/home.html:83 budgetis/templates/base.html:121
 msgid "Actuals"
 msgstr "Comptes"
 
@@ -627,7 +628,7 @@ msgstr "Chargement..."
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:120
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:145
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:162
-#: budgetis/accounting/templates/accounting/quick/account.html:77
+#: budgetis/accounting/templates/accounting/quick/account.html:78
 msgid "Comments"
 msgstr "Commentaires"
 
@@ -637,13 +638,14 @@ msgstr "Commentaires"
 #: budgetis/accounting/templates/accounting/partials/account_history_modal.html:160
 #: budgetis/accounting/templates/accounting/partials/budget_by_nature_list.html:13
 #: budgetis/accounting/templates/accounting/partials/staged_result_list.html:7
-#: budgetis/accounting/templates/accounting/quick/account.html:66
-#: budgetis/accounting/templates/accounting/quick/group.html:87
+#: budgetis/accounting/templates/accounting/quick/account.html:67
+#: budgetis/accounting/templates/accounting/quick/group.html:88
 #: budgetis/accounting/tests/test_views.py:66 budgetis/bdi_import/models.py:72
 #: budgetis/bdi_import/templates/bdi_import/account_mapping.html:164
-#: budgetis/core/templates/core/home.html:193 budgetis/finance/models.py:10
+#: budgetis/core/templates/core/home.html:68
+#: budgetis/core/templates/core/home.html:71 budgetis/finance/models.py:10
 #: budgetis/finance/templates/finance/sankey.html:25
-#: budgetis/templates/base.html:153
+#: budgetis/templates/base.html:154
 msgid "Budget"
 msgstr "Budget"
 
@@ -662,7 +664,7 @@ msgstr "Commune de %(city)s"
 #: budgetis/accounting/templates/accounting/partials/account_list.html:37
 #: budgetis/accounting/templates/accounting/partials/account_table.html:8
 #: budgetis/accounting/templates/accounting/partials/group_node.html:15
-#: budgetis/accounting/templates/accounting/quick/account.html:86
+#: budgetis/accounting/templates/accounting/quick/account.html:87
 #, python-format
 msgid "Actuals %(year)s"
 msgstr "Comptes %(year)s"
@@ -671,9 +673,7 @@ msgstr "Comptes %(year)s"
 #: budgetis/accounting/templates/accounting/budget_staged_result.html:6
 #: budgetis/accounting/templates/accounting/partials/staged_result_link.html:8
 #: budgetis/accounting/templates/accounting/partials/staged_result_list.html:5
-#: budgetis/core/templates/core/home.html:182
-#: budgetis/core/templates/core/home.html:216 budgetis/templates/base.html:141
-#: budgetis/templates/base.html:174
+#: budgetis/templates/base.html:142 budgetis/templates/base.html:175
 msgid "Staged result"
 msgstr "Présentation échelonnée"
 
@@ -729,9 +729,9 @@ msgstr "Explorateur de budgets"
 #: budgetis/accounting/templates/accounting/partials/budget_list.html:37
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:28
 #: budgetis/accounting/templates/accounting/partials/group_node.html:17
-#: budgetis/accounting/templates/accounting/quick/account.html:34
-#: budgetis/accounting/templates/accounting/quick/account.html:84
-#: budgetis/accounting/templates/accounting/quick/lookup.html:38
+#: budgetis/accounting/templates/accounting/quick/account.html:35
+#: budgetis/accounting/templates/accounting/quick/account.html:85
+#: budgetis/accounting/templates/accounting/quick/lookup.html:39
 #, python-format
 msgid "Budget %(year)s"
 msgstr "Budget %(year)s"
@@ -892,7 +892,7 @@ msgstr "Budgets par nature"
 #: budgetis/accounting/templates/accounting/partials/budget_group_node.html:37
 #: budgetis/accounting/templates/accounting/partials/budget_list.html:39
 #: budgetis/accounting/templates/accounting/partials/budget_table.html:30
-#: budgetis/accounting/templates/accounting/quick/group.html:49
+#: budgetis/accounting/templates/accounting/quick/group.html:50
 #, python-format
 msgid "Budget %(previous_year)s"
 msgstr "Budget %(previous_year)s"
@@ -973,30 +973,30 @@ msgstr "Éléments extraordinaires"
 msgid "Result: revenues minus charges"
 msgstr "Résultat : revenus moins charges"
 
-#: budgetis/accounting/templates/accounting/quick/account.html:19
-#: budgetis/accounting/templates/accounting/quick/group.html:12
+#: budgetis/accounting/templates/accounting/quick/account.html:20
+#: budgetis/accounting/templates/accounting/quick/group.html:13
 #: budgetis/accounting/templates/accounting/settings/function_splits.html:12
 #: budgetis/accounting/templates/accounting/settings/function_splits.html:18
 #: budgetis/accounting/templates/accounting/settings/responsibilities.html:19
 msgid "Search"
 msgstr "Rechercher"
 
-#: budgetis/accounting/templates/accounting/quick/account.html:39
-#: budgetis/accounting/templates/accounting/quick/group.html:52
+#: budgetis/accounting/templates/accounting/quick/account.html:40
+#: budgetis/accounting/templates/accounting/quick/group.html:53
 #, python-format
 msgid "Actuals %(actual_year)s"
 msgstr "Comptes %(actual_year)s"
 
-#: budgetis/accounting/templates/accounting/quick/account.html:43
+#: budgetis/accounting/templates/accounting/quick/account.html:44
 #, python-format
 msgid "budget %(amount)s"
 msgstr "budget %(amount)s"
 
-#: budgetis/accounting/templates/accounting/quick/account.html:44
+#: budgetis/accounting/templates/accounting/quick/account.html:45
 msgid "variance"
 msgstr "écart"
 
-#: budgetis/accounting/templates/accounting/quick/account.html:54
+#: budgetis/accounting/templates/accounting/quick/account.html:55
 #, python-format
 msgid ""
 "The %(year)s actuals are not in Budgetis yet: they are imported once the "
@@ -1005,51 +1005,51 @@ msgstr ""
 "Les comptes %(year)s ne sont pas encore dans Budgetis : ils sont importés au"
 " bouclement de l’exercice."
 
-#: budgetis/accounting/templates/accounting/quick/account.html:58
+#: budgetis/accounting/templates/accounting/quick/account.html:59
 msgid "Over the years"
 msgstr "Au fil des ans"
 
-#: budgetis/accounting/templates/accounting/quick/account.html:95
+#: budgetis/accounting/templates/accounting/quick/account.html:96
 msgid "No comment on this account."
 msgstr "Aucun commentaire sur ce compte."
 
-#: budgetis/accounting/templates/accounting/quick/group.html:27
+#: budgetis/accounting/templates/accounting/quick/group.html:28
 #, python-format
 msgid "Charges - budget %(year)s"
 msgstr "Charges - budget %(year)s"
 
-#: budgetis/accounting/templates/accounting/quick/group.html:32
+#: budgetis/accounting/templates/accounting/quick/group.html:33
 #, python-format
 msgid "Revenues - budget %(year)s"
 msgstr "Revenus - budget %(year)s"
 
-#: budgetis/accounting/templates/accounting/quick/group.html:66
+#: budgetis/accounting/templates/accounting/quick/group.html:67
 #, python-format
 msgid "%(counter)s account without any amount"
 msgid_plural "%(counter)s accounts without any amount"
 msgstr[0] "%(counter)s compte sans montant"
 msgstr[1] "%(counter)s comptes sans montant"
 
-#: budgetis/accounting/templates/accounting/quick/group.html:82
+#: budgetis/accounting/templates/accounting/quick/group.html:83
 msgid "Charges over the years"
 msgstr "Charges au fil des ans"
 
 #: budgetis/accounting/templates/accounting/quick/lookup.html:6
-#: budgetis/templates/base.html:110
+#: budgetis/templates/base.html:109 budgetis/templates/base.html:111
 msgid "Quick lookup"
 msgstr "Recherche rapide"
 
 #: budgetis/accounting/templates/accounting/quick/lookup.html:15
-#: budgetis/core/templates/core/home.html:141
+#: budgetis/core/templates/core/home.html:19
 msgid "Search an account or a rubric"
 msgstr "Rechercher un compte ou une rubrique"
 
 #: budgetis/accounting/templates/accounting/quick/lookup.html:23
-#: budgetis/core/templates/core/home.html:148
+#: budgetis/core/templates/core/home.html:25
 msgid "IT, salaries, 190.311…"
 msgstr "informatique, salaires, 190.311…"
 
-#: budgetis/accounting/templates/accounting/quick/lookup.html:34
+#: budgetis/accounting/templates/accounting/quick/lookup.html:35
 msgid "Budget year"
 msgstr "Année budgétaire"
 
@@ -1063,10 +1063,11 @@ msgid "Nothing found for “%(query)s” in the %(year)s budget."
 msgstr "Rien trouvé pour « %(query)s » dans le budget %(year)s."
 
 #: budgetis/accounting/templates/accounting/quick/partials/results.html:12
+#: budgetis/core/templates/core/home.html:46
 msgid "My rubrics"
 msgstr "Mes rubriques"
 
-#: budgetis/accounting/templates/accounting/quick/partials/results.html:26
+#: budgetis/accounting/templates/accounting/quick/partials/results.html:27
 msgid ""
 "Type a word from the label (e.g. “IT”, “roads”) or an account code (e.g. "
 "“190” or “190.311”)."
@@ -1074,11 +1075,11 @@ msgstr ""
 "Tapez un mot du libellé (p. ex. « informatique », « routes ») ou un numéro "
 "de compte (p. ex. « 190 » ou « 190.311 »)."
 
-#: budgetis/accounting/templates/accounting/quick/partials/results.html:31
+#: budgetis/accounting/templates/accounting/quick/partials/results.html:32
 msgid "Rubrics"
 msgstr "Rubriques"
 
-#: budgetis/accounting/templates/accounting/quick/partials/results.html:45
+#: budgetis/accounting/templates/accounting/quick/partials/results.html:47
 #, python-format
 msgid "Accounts - budget %(year)s"
 msgstr "Comptes - budget %(year)s"
@@ -1126,7 +1127,7 @@ msgstr "Ajouter une fonction"
 
 #: budgetis/accounting/templates/accounting/settings/function_splits.html:6
 #: budgetis/accounting/templates/accounting/settings/function_splits.html:9
-#: budgetis/templates/base.html:280
+#: budgetis/templates/base.html:281
 msgid "Functional group splits"
 msgstr "Découpage des groupes fonctionnels"
 
@@ -1174,7 +1175,7 @@ msgstr "Suivant"
 
 #: budgetis/accounting/templates/accounting/settings/responsibilities.html:6
 #: budgetis/accounting/templates/accounting/settings/responsibilities.html:10
-#: budgetis/templates/base.html:274
+#: budgetis/templates/base.html:275
 msgid "Account responsibles"
 msgstr "Responsables des comptes"
 
@@ -1346,7 +1347,7 @@ msgstr "Copier les paramètres d'une autre année"
 msgid "Account file"
 msgstr "Fichier de comptes"
 
-#: budgetis/bdi_import/forms.py:71 budgetis/templates/base.html:212
+#: budgetis/bdi_import/forms.py:71 budgetis/templates/base.html:213
 msgid "Import"
 msgstr "Importer"
 
@@ -1631,11 +1632,11 @@ msgstr ""
 msgid "No sufficiently filled data row found."
 msgstr "Aucune ligne de données suffisamment remplie n'a été trouvée."
 
-#: budgetis/bdi_import/views.py:32 budgetis/templates/base.html:219
+#: budgetis/bdi_import/views.py:32 budgetis/templates/base.html:220
 msgid "Import from BDI"
 msgstr "Importation de BDI"
 
-#: budgetis/bdi_import/views.py:125 budgetis/templates/base.html:226
+#: budgetis/bdi_import/views.py:125 budgetis/templates/base.html:227
 msgid "Import Excel"
 msgstr "Import Excel"
 
@@ -1698,60 +1699,64 @@ msgstr "Couleur hexadécimale pour le bas du dégradé (ex. #4caf50)."
 msgid "Site configuration"
 msgstr "Configuration du site"
 
-#: budgetis/core/templates/core/home.html:135
-msgid "Municipal finances"
-msgstr "Finances communales"
+#: budgetis/core/templates/core/home.html:12
+msgid "municipal finances"
+msgstr "finances communales"
 
-#: budgetis/core/templates/core/home.html:160
-msgid "Realized accounts"
-msgstr "Réalisations"
+#: budgetis/core/templates/core/home.html:14
+msgid "What are you looking for?"
+msgstr "Que cherchez-vous ?"
 
-#: budgetis/core/templates/core/home.html:167
-#: budgetis/core/templates/core/home.html:201 budgetis/templates/base.html:127
-#: budgetis/templates/base.html:160
+#: budgetis/core/templates/core/home.html:33
+#, python-format
+msgid "%(year)s budget in force"
+msgstr "Budget %(year)s en vigueur"
+
+#: budgetis/core/templates/core/home.html:38
+#, python-format
+msgid "Last closed accounts: %(year)s"
+msgstr "Derniers comptes bouclés : %(year)s"
+
+#: budgetis/core/templates/core/home.html:58
+msgid "All my rubrics"
+msgstr "Toutes mes rubriques"
+
+#: budgetis/core/templates/core/home.html:63
+msgid "Explore the tables"
+msgstr "Explorer les tableaux"
+
+#: budgetis/core/templates/core/home.html:69
+msgid "Budget N, N-1 and actuals N-2"
+msgstr "Budget N, N-1 et comptes N-2"
+
+#: budgetis/core/templates/core/home.html:72
+#: budgetis/core/templates/core/home.html:84 budgetis/templates/base.html:128
+#: budgetis/templates/base.html:161
 msgid "By function"
 msgstr "Par fonction"
 
-#: budgetis/core/templates/core/home.html:168
-#: budgetis/core/templates/core/home.html:183
-msgid "Actuals N · Budget N · Actuals N-1"
-msgstr "Comptes N · Budget N · Comptes N-1"
-
-#: budgetis/core/templates/core/home.html:174
-#: budgetis/core/templates/core/home.html:209 budgetis/templates/base.html:134
-#: budgetis/templates/base.html:167
+#: budgetis/core/templates/core/home.html:73
+#: budgetis/core/templates/core/home.html:85 budgetis/templates/base.html:135
+#: budgetis/templates/base.html:168
 msgid "By nature"
 msgstr "Par nature"
 
-#: budgetis/core/templates/core/home.html:175
-#: budgetis/core/templates/core/home.html:210
-msgid "Aggregated charges & revenues"
-msgstr "Charges & produits agrégés"
+#: budgetis/core/templates/core/home.html:74
+#: budgetis/core/templates/core/home.html:86
+msgid "Staged"
+msgstr "Échelonné"
 
-#: budgetis/core/templates/core/home.html:194
-msgid "Forecasts"
-msgstr "Prévisions"
+#: budgetis/core/templates/core/home.html:81
+msgid "Actuals N against budget N and actuals N-1"
+msgstr "Comptes N face au budget N et aux comptes N-1"
 
-#: budgetis/core/templates/core/home.html:202
-#: budgetis/core/templates/core/home.html:217
-msgid "Budget N · Budget N-1 · Actuals N-2"
-msgstr "Budget N · Budget N-1 · Comptes N-2"
+#: budgetis/core/templates/core/home.html:93
+msgid "Financial report"
+msgstr "Rapport financier"
 
-#: budgetis/core/templates/core/home.html:227
-msgid "Analyses & reports"
-msgstr "Analyses & rapports"
-
-#: budgetis/core/templates/core/home.html:228
-msgid "Cross-cutting views"
-msgstr "Vues transversales"
-
-#: budgetis/core/templates/core/home.html:235 budgetis/templates/base.html:186
-msgid "Reporting"
-msgstr "Rapports"
-
-#: budgetis/core/templates/core/home.html:236
-msgid "Communal household Sankey · exports"
-msgstr "Sankey du ménage communal · exports"
+#: budgetis/core/templates/core/home.html:94
+msgid "Where the money comes from and where it goes, with exports"
+msgstr "D’où vient l’argent et où il va, avec les exports"
 
 #: budgetis/core/templates/core/home_public.html:64
 msgid "Welcome to the financial management platform of the commune."
@@ -1761,7 +1766,7 @@ msgstr ""
 
 #: budgetis/core/templates/core/home_public.html:71
 #: budgetis/templates/allauth/layouts/entrance.html:13
-#: budgetis/templates/base.html:326
+#: budgetis/templates/base.html:327
 msgid "Sign In"
 msgstr "S'identifier"
 
@@ -2203,28 +2208,32 @@ msgstr ""
 msgid "Budgetis v%(version)s"
 msgstr "Budgetis v%(version)s"
 
-#: budgetis/templates/base.html:267
+#: budgetis/templates/base.html:187
+msgid "Reporting"
+msgstr "Rapports"
+
+#: budgetis/templates/base.html:268
 msgid "Platform settings"
 msgstr "Réglages de la plateforme"
 
-#: budgetis/templates/base.html:286
+#: budgetis/templates/base.html:287
 #: budgetis/templates/users/user_management.html:62 budgetis/users/apps.py:9
 msgid "Users"
 msgstr "Utilisateurs"
 
-#: budgetis/templates/base.html:293
+#: budgetis/templates/base.html:294
 msgid "Sankey settings"
 msgstr "Réglages du Sankey"
 
-#: budgetis/templates/base.html:303
+#: budgetis/templates/base.html:304
 msgid "Admin"
 msgstr "Admin"
 
-#: budgetis/templates/base.html:314
+#: budgetis/templates/base.html:315
 msgid "My Profile"
 msgstr "Mon Profil"
 
-#: budgetis/templates/base.html:320
+#: budgetis/templates/base.html:321
 msgid "Sign Out"
 msgstr "Déconnexion"
 
@@ -2420,6 +2429,24 @@ msgstr "Impossible de réactiver cet utilisateur."
 #, python-format
 msgid "%(user)s is now part of the Bourse."
 msgstr "%(user)s fait maintenant partie de la Bourse."
+
+#~ msgid "Realized accounts"
+#~ msgstr "Réalisations"
+
+#~ msgid "Aggregated charges & revenues"
+#~ msgstr "Charges & produits agrégés"
+
+#~ msgid "Forecasts"
+#~ msgstr "Prévisions"
+
+#~ msgid "Analyses & reports"
+#~ msgstr "Analyses & rapports"
+
+#~ msgid "Cross-cutting views"
+#~ msgstr "Vues transversales"
+
+#~ msgid "Communal household Sankey · exports"
+#~ msgstr "Sankey du ménage communal · exports"
 
 #, fuzzy, python-format
 #~ msgid "Budget %(option)s"

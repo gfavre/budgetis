@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Home page**: redesigned around the question people ask on a phone. A large
+  search field comes first, with the budget in force and the last closed
+  accounts, then the user's own rubrics, then the tables as a compact
+  Budget/Actuals by function/nature/staged grid. Two columns on desktop.
+- Phones: the page content runs edge to edge instead of floating in a card.
+
+### Fixed
+
+- **Navigation bar**: no longer wraps or overflows on laptop and tablet widths;
+  it collapses into the menu button below 1200 px.
+- **Quick lookup**: the search stays in the address bar, so the back button
+  returns to the results instead of an empty search.
+
 ### Added
 
 - **Quick lookup (mobile)**: a phone-first page to answer "what is the budget

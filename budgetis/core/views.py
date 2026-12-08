@@ -8,7 +8,14 @@ from django.urls import reverse
 from django.utils.cache import patch_cache_control
 from django.views.decorators.cache import cache_page
 
+from budgetis.accounting.quick_lookup import latest_actual_year
+from budgetis.accounting.quick_lookup import reference_budget_year
+from budgetis.accounting.quick_lookup import responsible_groups
+
 from .models import SiteConfiguration
+
+
+MAX_HOME_GROUPS = 6
 
 
 def home_view(request):
@@ -24,6 +31,8 @@ def home_view(request):
             },
         )
 
+    year = reference_budget_year()
+    my_groups = responsible_groups(request.user, year) if year else []
     return render(
         request,
         "core/home.html",
@@ -31,6 +40,10 @@ def home_view(request):
             "logo": config.logo,
             "commune_name": config.commune_name,
             "login_url": reverse("microsoft_login"),
+            "budget_year": year,
+            "actual_year": latest_actual_year(year) if year else None,
+            "my_groups": my_groups[:MAX_HOME_GROUPS],
+            "more_groups": len(my_groups) > MAX_HOME_GROUPS,
         },
     )
 

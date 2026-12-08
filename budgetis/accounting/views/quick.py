@@ -7,6 +7,7 @@ from decimal import Decimal
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import get_object_or_404
+from django.utils.cache import patch_vary_headers
 from django.views.generic import TemplateView
 
 from budgetis.common.models import ChartScheme
@@ -33,6 +34,8 @@ from .history import scheme_switch_year
 YEAR_PARAM = "year"
 QUERY_PARAM = "q"
 FULL_BAR = 100
+HTMX_HEADER = "HX-Request"
+HTMX_TRUE = "true"
 
 
 def _requested_year(request) -> int | None:
@@ -51,6 +54,19 @@ class QuickYearMixin:
 
 class QuickLookupView(LoginRequiredMixin, QuickYearMixin, TemplateView):
     template_name = "accounting/quick/lookup.html"
+    results_template_name = "accounting/quick/partials/results.html"
+
+    def get_template_names(self):
+        # While typing, HTMX asks the same URL (kept in the address bar for the back button) for the list only.
+        if self.request.headers.get(HTMX_HEADER) == HTMX_TRUE:
+            return [self.results_template_name]
+        return [self.template_name]
+
+    def render_to_response(self, context, **response_kwargs):
+        response = super().render_to_response(context, **response_kwargs)
+        # Same URL, two bodies: stop the browser cache from replaying the bare list on "back".
+        patch_vary_headers(response, (HTMX_HEADER,))
+        return response
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -66,12 +82,6 @@ class QuickLookupView(LoginRequiredMixin, QuickYearMixin, TemplateView):
             }
         )
         return context
-
-
-class QuickResultsView(QuickLookupView):
-    """HTMX partial: the result list only, refreshed while typing."""
-
-    template_name = "accounting/quick/partials/results.html"
 
 
 def _responsible(group: AccountGroup, year: int):

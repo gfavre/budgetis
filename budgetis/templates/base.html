@@ -83,7 +83,7 @@
   <body class="{% block bodyclass %}{% endblock bodyclass %}">
     {% block body %}
       <div class="mb-1">
-        <nav class="navbar navbar-expand-md">
+        <nav class="navbar navbar-expand-xl">
           <div class="container-fluid">
             <a class="navbar-brand" href="{% url 'home' %}">
               <img src="{{ config.logo.url }}"
@@ -105,9 +105,10 @@
                 {% if request.user.is_authenticated %}
                   <li class="nav-item">
                     <a class="nav-link {% navactive 'accounting:quick-lookup' %}"
-                       href="{% url 'accounting:quick-lookup' %}">
+                       href="{% url 'accounting:quick-lookup' %}"
+                       title="{% translate "Quick lookup" %}">
                       <i class="bi bi-search me-1"></i>
-                      {% translate "Quick lookup" %}
+                      <span class="d-xl-none d-xxl-inline">{% translate "Quick lookup" %}</span>
                     </a>
                   </li>
                   <li class="nav-item dropdown">

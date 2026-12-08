@@ -151,21 +151,24 @@ class TestQuickLookupView:
         assert response.context["my_groups"] == [it_group]
 
 
-class TestQuickResultsView:
-    def test_login_required(self, client):
-        response = client.get(reverse("accounting:quick-results"))
-
-        assert response.status_code == HTTPStatus.FOUND
-        assert LOGIN_URL in response.url
-
-    def test_renders_partial_only(self, client, it_group):
+class TestQuickLookupHtmxRequest:
+    def test_renders_results_only(self, client, it_group):
         client.force_login(UserFactory())
 
-        response = client.get(reverse("accounting:quick-results"), {"q": "190", "year": 2026})
+        response = client.get(
+            reverse("accounting:quick-lookup"), {"q": "190", "year": 2026}, headers={"HX-Request": "true"}
+        )
 
         assert response.status_code == HTTPStatus.OK
         assert "<html" not in response.content.decode()
         assert "Service informatique" in response.content.decode()
+
+    def test_varies_on_htmx_header(self, client, site_configuration_with_logo, it_group):
+        client.force_login(UserFactory())
+
+        response = client.get(reverse("accounting:quick-lookup"), {"q": "190", "year": 2026})
+
+        assert "HX-Request" in response["Vary"]
 
 
 class TestQuickGroupView:
