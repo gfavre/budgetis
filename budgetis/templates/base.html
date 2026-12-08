@@ -77,10 +77,12 @@
       <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
       {% compress js %}
         <script defer src="{% static 'js/project.js' %}"></script>
+        <script defer src="{% static 'js/period-tables.js' %}"></script>
       {% endcompress %}
     {% endblock javascript %}
   </head>
-  <body class="{% block bodyclass %}{% endblock bodyclass %}">
+  <body class="{% block bodyclass %}{% endblock bodyclass %}"
+        data-period-switch-label="{% translate "Period shown" %}">
     {% block body %}
       <div class="mb-1">
         <nav class="navbar navbar-expand-xl">

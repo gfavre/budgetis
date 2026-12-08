@@ -810,6 +810,15 @@ class TestAccountHistoryModal:
         assert response.status_code == HTTPStatus.FOUND
         assert LOGIN_URL in response.url
 
+    def test_links_to_the_readable_account_sheet(self, client):
+        client.force_login(UserFactory())
+        account = AccountFactory(year=2026)
+
+        response = client.get(_history_url(account))
+
+        sheet_url = reverse("accounting:quick-account", args=[account.pk])
+        assert f'href="{sheet_url}?year=2026"' in response.content.decode()
+
     def test_mch1_account_is_unaffected(self, client):
         client.force_login(UserFactory())
         AccountFactory(

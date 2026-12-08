@@ -7,16 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-
-- **Home page**: redesigned around the question people ask on a phone. A large
-  search field comes first, with the budget in force and the last closed
-  accounts, then the user's own rubrics, then the tables as a compact
-  Budget/Actuals by function/nature/staged grid. Two columns on desktop.
-- Phones: the page content runs edge to edge instead of floating in a card.
-
 ### Fixed
 
+- **Budget and actuals tables on phones**: one period at a time instead of
+  eight columns overflowing the screen. A sticky switcher (e.g. Budget 2027,
+  Budget 2026, Actuals 2025) picks the period; account codes wrap and amounts
+  stay on one line. Applies to the by-function, by-nature and staged views;
+  desktop and print are unchanged.
+- **Account history on phones**: shorter amounts on the chart axis and a link
+  to the account sheet (amounts per year and comments).
 - **Navigation bar**: no longer wraps or overflows on laptop and tablet widths;
   it collapses into the menu button below 1200 px.
 - **Quick lookup**: the search stays in the address bar, so the back button
@@ -30,7 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   account (budget N, last actuals and variance, simple per-year bars instead
   of charts, all comments). Rubrics the user is responsible for are listed by
   default. Reachable from the navbar and a search box on the home page.
-- Phones: the main content card uses the full screen width.
+- Phones: the page content runs edge to edge instead of floating in a card.
 
 ## [1.10.3] - 2026-10-14
 

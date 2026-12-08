@@ -1,97 +1,242 @@
 {% extends "base.html" %}
 
-{% load i18n %}
+{% load static i18n %}
 
 {% block title %}
   {{ config.commune_name }} – Finances communales | Budgetis
 {% endblock title %}
+{% block extra_style %}
+  <style>
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.5rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .dashboard-panel {
+      background: white;
+      border-radius: 0.75rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      color: white;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    .panel-header.comptes,
+    .panel-header.budget {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)) fixed;
+    }
+
+    .panel-header .header-icon {
+      font-size: 1.75rem;
+      opacity: 0.9;
+    }
+
+    .panel-header .header-text .title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .panel-header .header-text .subtitle {
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .panel-links {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .panel-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.25rem;
+      text-decoration: none;
+      color: #212529;
+      border-bottom: 1px solid #f0f0f0;
+      transition: background 0.15s ease;
+    }
+
+    .panel-link:last-child {
+      border-bottom: none;
+    }
+
+    .panel-link:hover {
+      background: color-mix(in srgb, var(--panel-accent) 8%, white);
+      color: var(--panel-accent);
+      text-decoration: none;
+    }
+
+    .panel-link .link-icon {
+      font-size: 1.4rem;
+      color: var(--panel-accent);
+      flex-shrink: 0;
+      width: 2rem;
+      text-align: center;
+    }
+
+    .panel-link .link-text .link-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.3;
+    }
+
+    .panel-link .link-text .link-desc {
+      font-size: 0.78rem;
+      color: #6c757d;
+    }
+
+    .panel-comptes {
+      --panel-accent: var(--brand-color);
+    }
+
+    .panel-budget {
+      --panel-accent: var(--brand-color-alt);
+    }
+
+    .panel-analyses {
+      grid-column: 1 / -1;
+      --panel-accent: #6c757d;
+    }
+
+    .panel-analyses .panel-header {
+      background: #495057;
+    }
+
+    @media (max-width: 600px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .panel-analyses {
+        grid-column: 1;
+      }
+    }
+  </style>
+{% endblock extra_style %}
 {% block content %}
-  <div class="home">
-    <section class="home-ask" aria-labelledby="home-ask-title">
-      <p class="home-commune">{{ config.commune_name }}, {% translate "municipal finances" %}</p>
-      <h1 id="home-ask-title" class="home-ask-title">{% translate "What are you looking for?" %}</h1>
-      <form class="home-ask-form"
-            method="get"
-            action="{% url 'accounting:quick-lookup' %}"
-            role="search">
-        <label for="home-quick-query" class="visually-hidden">{% translate "Search an account or a rubric" %}</label>
-        <i class="bi bi-search" aria-hidden="true"></i>
-        <input id="home-quick-query"
-               class="form-control"
-               type="search"
-               name="q"
-               placeholder="{% translate 'IT, salaries, 190.311…' %}"
-               autocomplete="off"
-               enterkeyhint="search" />
-      </form>
-      {% if budget_year %}
-        <ul class="home-status">
-          <li>
-            <span class="home-status-dot is-open" aria-hidden="true"></span>
-            {% blocktranslate with year=budget_year %}{{ year }} budget in force{% endblocktranslate %}
-          </li>
-          {% if actual_year %}
-            <li>
-              <span class="home-status-dot" aria-hidden="true"></span>
-              {% blocktranslate with year=actual_year %}Last closed accounts: {{ year }}{% endblocktranslate %}
-            </li>
-          {% endif %}
-        </ul>
-      {% endif %}
-    </section>
-    {% if my_groups %}
-      <section class="home-mine" aria-labelledby="home-mine-title">
-        <h2 id="home-mine-title" class="home-heading">{% translate "My rubrics" %}</h2>
-        <ul class="home-mine-list">
-          {% for group in my_groups %}
-            <li>
-              <a href="{% url 'accounting:quick-group' group.pk %}?year={{ budget_year }}">
-                <span class="home-mine-code">{{ group.code }}</span>
-                {{ group.label }}
-              </a>
-            </li>
-          {% endfor %}
-        </ul>
-        {% if more_groups %}
-          <a class="home-more" href="{% url 'accounting:quick-lookup' %}">{% translate "All my rubrics" %}</a>
-        {% endif %}
-      </section>
-    {% endif %}
-    <section class="home-explore" aria-labelledby="home-explore-title">
-      <h2 id="home-explore-title" class="home-heading">{% translate "Explore the tables" %}</h2>
-      <div class="home-matrix">
-        <div class="home-matrix-row">
-          <h3 class="home-matrix-label">
-            <i class="bi bi-calculator" aria-hidden="true"></i>
-            {% translate "Budget" %}
-            <small>{% translate "Budget N, N-1 and actuals N-2" %}</small>
-          </h3>
-          <nav class="home-matrix-links" aria-label="{% translate 'Budget' %}">
-            <a href="{% url 'accounting:budget-explorer' %}">{% translate "By function" %}</a>
-            <a href="{% url 'accounting:budget-nature-explorer' %}">{% translate "By nature" %}</a>
-            <a href="{% url 'accounting:budget-staged-result' %}">{% translate "Staged" %}</a>
-          </nav>
-        </div>
-        <div class="home-matrix-row">
-          <h3 class="home-matrix-label">
-            <i class="bi bi-journal-check" aria-hidden="true"></i>
-            {% translate "Actuals" %}
-            <small>{% translate "Actuals N against budget N and actuals N-1" %}</small>
-          </h3>
-          <nav class="home-matrix-links" aria-label="{% translate 'Actuals' %}">
-            <a href="{% url 'accounting:account-explorer' %}">{% translate "By function" %}</a>
-            <a href="{% url 'accounting:natures' %}">{% translate "By nature" %}</a>
-            <a href="{% url 'accounting:account-staged-result' %}">{% translate "Staged" %}</a>
-          </nav>
+  <h1 class="mb-4">
+    {{ config.commune_name }}
+    <span class="fw-light text-muted fs-4">— {% trans "Municipal finances" %}</span>
+  </h1>
+  <form class="quick-search home-quick-search"
+        method="get"
+        action="{% url 'accounting:quick-lookup' %}"
+        role="search">
+    <label for="home-quick-query" class="visually-hidden">{% trans "Search an account or a rubric" %}</label>
+    <div class="quick-search-field">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input id="home-quick-query"
+             class="form-control"
+             type="search"
+             name="q"
+             placeholder="{% trans 'IT, salaries, 190.311…' %}"
+             autocomplete="off"
+             enterkeyhint="search" />
+    </div>
+  </form>
+  <div class="dashboard">
+    <!-- Comptes -->
+    <div class="dashboard-panel panel-comptes">
+      <div class="panel-header comptes">
+        <i class="bi bi-receipt header-icon"></i>
+        <div class="header-text">
+          <div class="title">{% trans "Actuals" %}</div>
+          <div class="subtitle">{% trans "Realized accounts" %}</div>
         </div>
       </div>
-      <a class="home-report" href="{% url 'finance:index' %}">
-        <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
-        <span>
-          {% translate "Financial report" %}
-          <small>{% translate "Where the money comes from and where it goes, with exports" %}</small>
-        </span>
-      </a>
-    </section>
+      <div class="panel-links">
+        <a href="{% url 'accounting:account-explorer' %}" class="panel-link">
+          <i class="bi bi-diagram-3 link-icon"></i>
+          <div class="link-text">
+            <div class="link-title">{% trans "By function" %}</div>
+            <div class="link-desc">{% trans "Actuals N · Budget N · Actuals N-1" %}</div>
+          </div>
+        </a>
+        <a href="{% url 'accounting:natures' %}" class="panel-link">
+          <i class="bi bi-tags link-icon"></i>
+          <div class="link-text">
+            <div class="link-title">{% trans "By nature" %}</div>
+            <div class="link-desc">{% trans "Aggregated charges & revenues" %}</div>
+          </div>
+        </a>
+        <a href="{% url 'accounting:account-staged-result' %}"
+           class="panel-link">
+          <i class="bi bi-bar-chart-steps link-icon" aria-hidden="true"></i>
+          <div class="link-text">
+            <div class="link-title">{% trans "Staged result" %}</div>
+            <div class="link-desc">{% trans "Actuals N · Budget N · Actuals N-1" %}</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <!-- Budget -->
+    <div class="dashboard-panel panel-budget">
+      <div class="panel-header budget">
+        <i class="bi bi-calculator header-icon"></i>
+        <div class="header-text">
+          <div class="title">{% trans "Budget" %}</div>
+          <div class="subtitle">{% trans "Forecasts" %}</div>
+        </div>
+      </div>
+      <div class="panel-links">
+        <a href="{% url 'accounting:budget-explorer' %}" class="panel-link">
+          <i class="bi bi-diagram-3 link-icon"></i>
+          <div class="link-text">
+            <div class="link-title">{% trans "By function" %}</div>
+            <div class="link-desc">{% trans "Budget N · Budget N-1 · Actuals N-2" %}</div>
+          </div>
+        </a>
+        <a href="{% url 'accounting:budget-nature-explorer' %}"
+           class="panel-link">
+          <i class="bi bi-tags link-icon"></i>
+          <div class="link-text">
+            <div class="link-title">{% trans "By nature" %}</div>
+            <div class="link-desc">{% trans "Aggregated charges & revenues" %}</div>
+          </div>
+        </a>
+        <a href="{% url 'accounting:budget-staged-result' %}" class="panel-link">
+          <i class="bi bi-bar-chart-steps link-icon" aria-hidden="true"></i>
+          <div class="link-text">
+            <div class="link-title">{% trans "Staged result" %}</div>
+            <div class="link-desc">{% trans "Budget N · Budget N-1 · Actuals N-2" %}</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <!-- Analyses — transversal -->
+    <div class="dashboard-panel panel-analyses">
+      <div class="panel-header">
+        <i class="bi bi-pie-chart header-icon"></i>
+        <div class="header-text">
+          <div class="title">{% trans "Analyses & reports" %}</div>
+          <div class="subtitle">{% trans "Cross-cutting views" %}</div>
+        </div>
+      </div>
+      <div class="panel-links">
+        <a href="{% url 'finance:index' %}" class="panel-link">
+          <i class="bi bi-bar-chart-line link-icon"></i>
+          <div class="link-text">
+            <div class="link-title">{% trans "Reporting" %}</div>
+            <div class="link-desc">{% trans "Communal household Sankey · exports" %}</div>
+          </div>
+        </a>
+      </div>
+    </div>
   </div>
 {% endblock content %}

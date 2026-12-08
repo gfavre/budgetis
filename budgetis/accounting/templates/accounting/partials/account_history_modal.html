@@ -56,6 +56,11 @@
       <canvas id="accountHistoryChart" class="chart-canvas w-100"></canvas>
     </div>
   {% endif %}
+  <a class="history-sheet-link"
+     href="{% url 'accounting:quick-account' account.pk %}?year={{ account.year }}">
+    <i class="bi bi-card-text" aria-hidden="true"></i>
+    {% trans "See the account sheet: amounts per year and comments" %}
+  </a>
 </div>
 <script>
   (() => {
@@ -64,6 +69,8 @@
     const years = {{ years|safe }};
     const transitionYear = {{ transition_year|default:"null" }};
     const transitionIndex = transitionYear === null ? -1 : years.indexOf(transitionYear);
+    const compactAxisBelow = 576;
+    const compactAmount = new Intl.NumberFormat(document.documentElement.lang || undefined, { notation: "compact" });
 
     const transitionMarker = {
       id: "transitionMarker",
@@ -208,7 +215,10 @@
             beginAtZero: true,
             ticks: {
               callback: function (value) {
-                return value.toLocaleString() + " CHF";
+                // Narrow screens: "50 k" leaves the width to the curve.
+                return this.chart.width < compactAxisBelow
+                  ? compactAmount.format(value)
+                  : value.toLocaleString() + " CHF";
               }
             }
           }
