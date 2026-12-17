@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Quick lookup**: the search stays in the address bar, so the back button
   returns to the results instead of an empty search.
 
+### Security
+
+- **Dependencies**: upgraded Django 5.2.17 → 5.2.20 and Pillow 12.3.0 → 13.0.0
+  (new minimums in `pyproject.toml`), plus urllib3, certifi and the dev tools
+  filelock, virtualenv, werkzeug and black, to fix known vulnerabilities.
+
 ### Added
 
 - **Quick lookup (mobile)**: a phone-first page to answer "what is the budget

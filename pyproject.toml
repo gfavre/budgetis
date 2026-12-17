@@ -11,7 +11,7 @@ dependencies = [
     # Stay on the 5.2 LTS line (long-term support, ~3 years) rather than 6.x
     # (a regular release, ~16 months of support) - the right tradeoff for a
     # production app that isn't upgraded on a tight cadence.
-    "django>=5.2.17,<5.3",
+    "django>=5.2.20,<5.3",
     "django-allauth[mfa]>=65.9.0",
     "django-anymail[postmark]>=13.0",
     "django-axes>=8.0.0",
@@ -24,7 +24,7 @@ dependencies = [
     "hiredis>=3.2.1",
     "openpyxl>=3.1.5",
     "pandas>=2.3.0",
-    "pillow>=11.2.1",
+    "pillow>=13.0.0",
     "psycopg[binary]>=3.2.9",
     "python-dotenv>=1.1.1",
     "python-slugify>=8.0.4",
