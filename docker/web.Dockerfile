@@ -14,7 +14,12 @@ RUN mkdir -p /app/media/imports/accounts
 
 # Copier les fichiers de dépendances
 COPY pyproject.toml uv.lock ./
-RUN uv pip install --system --no-cache --group prod .
+# Install exactly the versions pinned in uv.lock (what the tests ran against).
+# A plain `uv pip install .` re-resolves from pyproject.toml and silently
+# picks newer releases whenever this layer is rebuilt.
+RUN uv export --frozen --no-dev --group prod --no-hashes --no-emit-project -o /tmp/requirements.txt && \
+    uv pip install --system --no-cache -r /tmp/requirements.txt && \
+    rm /tmp/requirements.txt
 
 # Copier le code
 COPY . .

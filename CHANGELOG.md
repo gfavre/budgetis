@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   it collapses into the menu button below 1200 px.
 - **Quick lookup**: the search stays in the address bar, so the back button
   returns to the results instead of an empty search.
+- **Docker images**: install the exact versions pinned in `uv.lock` instead of
+  re-resolving from `pyproject.toml`, which had pulled in kombu 5.7.0 (missing
+  `packaging` dependency) and crashed the Celery workers.
 
 ### Security
 
